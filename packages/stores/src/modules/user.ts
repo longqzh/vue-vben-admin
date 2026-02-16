@@ -3,47 +3,47 @@ import { acceptHMRUpdate, defineStore } from 'pinia';
 interface BasicUserInfo {
   [key: string]: any;
   /**
-   * 头像
+   * Avatar
    */
   avatar: string;
   /**
-   * 用户昵称
+   * User display name
    */
   realName: string;
   /**
-   * 用户角色
+   * User roles
    */
   roles?: string[];
   /**
-   * 用户id
+   * User id
    */
   userId: string;
   /**
-   * 用户名
+   * Username
    */
   username: string;
 }
 
 interface AccessState {
   /**
-   * 用户信息
+   * User information
    */
   userInfo: BasicUserInfo | null;
   /**
-   * 用户角色
+   * User roles
    */
   userRoles: string[];
 }
 
 /**
- * @zh_CN 用户信息相关
+ * User information management store
  */
 export const useUserStore = defineStore('core-user', {
   actions: {
     setUserInfo(userInfo: BasicUserInfo | null) {
-      // 设置用户信息
+      // Set user information
       this.userInfo = userInfo;
-      // 设置角色信息
+      // Set role information
       const roles = userInfo?.roles ?? [];
       this.setUserRoles(roles);
     },
@@ -57,7 +57,7 @@ export const useUserStore = defineStore('core-user', {
   }),
 });
 
-// 解决热更新问题
+// Solve hot update issue
 const hot = import.meta.hot;
 if (hot) {
   hot.accept(acceptHMRUpdate(useUserStore, hot));

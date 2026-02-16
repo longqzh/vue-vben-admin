@@ -11,7 +11,7 @@ import { $t } from '@vben/locales';
 async function initSetupVbenForm() {
   setupVbenForm<ComponentType>({
     config: {
-      // naive-ui组件的空值为null,不能是undefined，否则重置表单时不生效
+      // Naive-UI components have null as empty value, not undefined, otherwise form reset won't work
       emptyStateValue: null,
       baseModelPropName: 'value',
       modelPropNameMap: {

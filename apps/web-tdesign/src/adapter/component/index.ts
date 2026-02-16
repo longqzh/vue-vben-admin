@@ -76,7 +76,7 @@ const withDefaultPlaceholder = <T extends Component>(
         props?.placeholder ||
         attrs?.placeholder ||
         $t(`ui.placeholder.${type}`);
-      // 透传组件暴露的方法
+      // Pass through methods exposed by components
       const innerRef = ref();
       expose(
         new Proxy(
@@ -97,7 +97,7 @@ const withDefaultPlaceholder = <T extends Component>(
   });
 };
 
-// 这里需要自行根据业务组件库进行适配，需要用到的组件都需要在这里类型说明
+// You need to adapt according to the business component library here. All components that need to be used need type declarations here
 export type ComponentType =
   | 'ApiSelect'
   | 'ApiTreeSelect'
@@ -128,7 +128,7 @@ export type ComponentType =
 
 async function initComponentAdapter() {
   const components: Partial<Record<ComponentType, Component>> = {
-    // 如果你的组件体积比较大，可以使用异步加载
+    // If your component is large, you can use lazy loading
     // Button: () =>
     // import('xxx').then((res) => res.Button),
     ApiSelect: withDefaultPlaceholder(
@@ -163,7 +163,7 @@ async function initComponentAdapter() {
     Checkbox,
     CheckboxGroup,
     DatePicker,
-    // 自定义默认按钮
+    // Customize default button
     DefaultButton: (props, { attrs, slots }) => {
       return h(Button, { ...props, attrs, theme: 'default' }, slots);
     },
@@ -177,7 +177,7 @@ async function initComponentAdapter() {
     InputNumber: withDefaultPlaceholder(InputNumber, 'input'),
     // InputPassword: withDefaultPlaceholder(InputPassword, 'input'),
     // Mentions: withDefaultPlaceholder(Mentions, 'input'),
-    // 自定义主要按钮
+    // Customize primary button
     PrimaryButton: (props, { attrs, slots }) => {
       let ghost = false;
       let variant = props.variant;
@@ -213,9 +213,9 @@ async function initComponentAdapter() {
   // 将组件注册到全局共享状态中
   globalShareState.setComponents(components);
 
-  // 定义全局共享状态中的消息提示
+  // Define message prompts in global shared state
   globalShareState.defineMessage({
-    // 复制成功消息提示
+    // Copy success message prompt
     copyPreferencesSuccess: (title, content) => {
       notification.success({
         title,

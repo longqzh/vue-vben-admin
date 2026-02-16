@@ -107,18 +107,18 @@ function useEcharts(chartRef: Ref<EchartsUIType>) {
 
   const updateData = (
     option: EChartsOption,
-    notMerge = false, // false = 合并（保留动画），true = 完全替换
-    lazyUpdate = false, // true 时不立即重绘，适合短时间内多次调用
+    notMerge = false, // false = merge (preserve animation), true = completely replace
+    lazyUpdate = false, // true means don't redraw immediately, suitable for multiple calls within a short time
   ): Promise<echarts.ECharts | null> => {
     return new Promise((resolve) => {
       nextTick(() => {
         if (!chartInstance) {
-          // 还没初始化 → 当作首次渲染
+          // Not initialized yet → treat as first render
           renderEcharts(option).then(resolve);
           return;
         }
 
-        // 合并你原有的全局配置（比如 backgroundColor）
+        // Merge your existing global configuration (such as backgroundColor)
         const finalOption = {
           ...option,
           ...getOptions.value,
@@ -127,7 +127,7 @@ function useEcharts(chartRef: Ref<EchartsUIType>) {
         chartInstance.setOption(finalOption, {
           notMerge,
           lazyUpdate,
-          // silent: true,     // 如果追求极致性能可开启（关闭所有事件）
+          // silent: true,     // If you pursue extreme performance, you can enable (disable all events)
         });
 
         resolve(chartInstance);
@@ -164,7 +164,7 @@ function useEcharts(chartRef: Ref<EchartsUIType>) {
   });
 
   tryOnUnmounted(() => {
-    // 销毁实例，释放资源
+    // Destroy instance and release resources
     chartInstance?.dispose();
   });
   return {

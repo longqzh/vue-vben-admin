@@ -9,13 +9,15 @@ let pinia: Pinia;
 
 export interface InitStoreOptions {
   /**
-   * @zh_CN 应用名,由于 @vben/stores 是公用的，后续可能有多个app，为了防止多个app缓存冲突，可在这里配置应用名,应用名将被用于持久化的前缀
+   * @zh_CN Application name. Because `@vben/stores` is shared across apps, multiple apps may use it.
+   * To prevent cache key collisions between apps, set the application name here; it will be used
+   * as a prefix for persisted store keys.
    */
   namespace: string;
 }
 
 /**
- * @zh_CN 初始化pinia
+ * @zh_CN Initialize Pinia
  */
 export async function initStores(app: App, options: InitStoreOptions) {
   const { createPersistedState } = await import('pinia-plugin-persistedstate');

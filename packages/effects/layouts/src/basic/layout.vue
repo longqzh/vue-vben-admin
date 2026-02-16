@@ -119,7 +119,7 @@ const {
   sidebarVisible,
 } = useMixedMenu();
 
-// 侧边多列菜单
+// Sidebar multi-column menu
 const {
   extraActiveMenu,
   extraMenus,
@@ -131,9 +131,9 @@ const {
 } = useExtraMenu(mixHeaderMenus);
 
 /**
- * 包装菜单，翻译菜单名称
- * @param menus 原始菜单数据
- * @param deep 是否深度包装。对于双列布局，只需要包装第一层，因为更深层的数据会在扩展菜单中重新包装
+ * Wrap menus and translate menu names
+ * @param menus Original menu data
+ * @param deep Whether to wrap deeply. For two-column layouts only the first level needs wrapping because deeper levels are re-wrapped in extended menus
  */
 function wrapperMenus(menus: MenuRecordRaw[], deep: boolean = true) {
   return deep
@@ -162,7 +162,7 @@ function clickLogo() {
 }
 
 function autoCollapseMenuByRouteMeta(route: RouteLocationNormalizedLoaded) {
-  // 只在双列模式下生效
+  // Only effective in two-column layouts
   if (
     ['header-mixed-nav', 'sidebar-mixed-nav'].includes(
       preferences.app.layout,
@@ -200,11 +200,12 @@ function refreshAll() {
   refresh();
 }
 
-// 语言更新后，刷新页面
-// i18n.global.locale会在preference.app.locale变更之后才会更新，因此watchpreference.app.locale是不合适的，刷新页面时可能语言配置尚未完全加载完成
+// Refresh page after language update
+// i18n.global.locale will be updated after preference.app.locale changes, so watching preference.app.locale is not appropriate.
+// Refreshing the page immediately may occur before language configuration is fully loaded.
 watch(i18n.global.locale, refreshAll, { flush: 'post' });
 
-// 时区更新后，刷新页面
+// Refresh page after timezone update
 watch(() => timezoneStore.timezone, refreshAll, { flush: 'post' });
 
 const slots: SetupContext['slots'] = useSlots();
@@ -286,7 +287,7 @@ const headerSlots = computed(() => {
         </template>
       </VbenLogo>
     </template>
-    <!-- 头部区域 -->
+    <!-- Header Area -->
     <template #header>
       <LayoutHeader
         :theme="theme"
@@ -328,7 +329,7 @@ const headerSlots = computed(() => {
         </template>
       </LayoutHeader>
     </template>
-    <!-- 侧边菜单区域 -->
+    <!-- Side Menu Area -->
     <template #menu>
       <LayoutMenu
         :accordion="preferences.navigation.accordion"
@@ -354,7 +355,7 @@ const headerSlots = computed(() => {
         @select="handleMixedMenuSelect"
       />
     </template>
-    <!-- 侧边额外区域 -->
+    <!-- Side Extra Area -->
     <template #side-extra>
       <LayoutExtraMenu
         :accordion="preferences.navigation.accordion"
@@ -385,7 +386,7 @@ const headerSlots = computed(() => {
       />
     </template>
 
-    <!-- 主体内容 -->
+    <!-- Main Content -->
     <template #content>
       <LayoutContent />
     </template>
@@ -394,7 +395,7 @@ const headerSlots = computed(() => {
       <LayoutContentSpinner />
     </template>
 
-    <!-- 页脚 -->
+    <!-- Footer -->
     <template v-if="preferences.footer.enable" #footer>
       <LayoutFooter>
         <Copyright

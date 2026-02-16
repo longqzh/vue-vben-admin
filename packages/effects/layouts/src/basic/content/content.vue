@@ -22,7 +22,7 @@ const { getCachedTabs, getExcludeCachedTabs, renderRouteView } =
   storeToRefs(tabbarStore);
 
 /**
- * 是否使用动画
+ * Whether to use transition animations
  */
 const getEnabledTransition = computed(() => {
   const { transition } = preferences;
@@ -30,25 +30,22 @@ const getEnabledTransition = computed(() => {
   return transitionName && transition.enable;
 });
 
-// 页面切换动画
+// Page transition animation
 function getTransitionName(_route: RouteLocationNormalizedLoaded) {
-  // 如果偏好设置未设置，则不使用动画
+  // If transition preferences are not set, do not use animation
   const { tabbar, transition } = preferences;
   const transitionName = transition.name;
   if (!transitionName || !transition.enable) {
     return;
   }
 
-  // 标签页未启用或者未开启缓存，则使用全局配置动画
+  // If tabbar is disabled or keepAlive is disabled, use global transition
   if (!tabbar.enable || !keepAlive) {
     return transitionName;
   }
 
-  // 如果页面已经加载过，则不使用动画
-  // if (route.meta.loaded) {
-  //   return;
-  // }
-  // 已经打开且已经加载过的页面不使用动画
+  // If the page has already been loaded, do not use animation
+  // Previously opened and loaded pages do not use animation
   // const inTabs = getCachedTabs.value.includes(route.name as string);
 
   // return inTabs && route.meta.loaded ? undefined : transitionName;
@@ -56,14 +53,14 @@ function getTransitionName(_route: RouteLocationNormalizedLoaded) {
 }
 
 /**
- * 转换组件，自动添加 name
+ * Transform component and automatically add name
  * @param component
  */
 function transformComponent(
   component: VNode,
   route: RouteLocationNormalizedLoadedGeneric,
 ) {
-  // 组件视图未找到，如果有设置后备视图，则返回后备视图，如果没有，则抛出错误
+  // Component view not found; if a fallback view is set, return it; otherwise, throw an error
   if (!component) {
     console.error(
       'Component view not found，please check the route configuration',
@@ -72,23 +69,23 @@ function transformComponent(
   }
 
   const routeName = route.name as string;
-  // 如果组件没有 name，则直接返回
+  // If the component has no name, return it directly
   if (!routeName) {
     return component;
   }
   const componentName = (component?.type as any)?.name;
 
-  // 已经设置过 name，则直接返回
+  // If name is already set, return directly
   if (componentName) {
     return component;
   }
 
-  // componentName 与 routeName 一致，则直接返回
+  // If componentName equals routeName, return directly
   if (componentName === routeName) {
     return component;
   }
 
-  // 设置 name
+  // Set name
   component.type ||= {};
   (component.type as any).name = routeName;
 

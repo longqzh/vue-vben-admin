@@ -53,7 +53,7 @@ async function loadDayjsLocale(lang: SupportedLanguagesType) {
       locale = await import('dayjs/locale/zh-cn');
       break;
     }
-    // 默认使用英语
+    // Default to using English
     default: {
       locale = await import('dayjs/locale/en');
     }

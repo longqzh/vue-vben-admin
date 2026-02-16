@@ -31,9 +31,9 @@ async function generateAccess(options: GenerateMenuAndRoutesOptions) {
       });
       return await getAllMenusApi();
     },
-    // 可以指定没有权限跳转403页面
+    // You can specify to redirect to 403 page when there is no permission
     forbiddenComponent,
-    // 如果 route.meta.menuVisibleWithForbidden = true
+    // If route.meta.menuVisibleWithForbidden = true
     layoutMap,
     pageMap,
   });

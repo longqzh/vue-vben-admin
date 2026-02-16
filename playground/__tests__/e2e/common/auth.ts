@@ -3,7 +3,7 @@ import type { Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 
 export async function authLogin(page: Page) {
-  // 确保登录表单正常
+  // Ensure login form is present
   const usernameInput = await page.locator(`input[name='username']`);
   await expect(usernameInput).toBeVisible();
 
@@ -15,32 +15,32 @@ export async function authLogin(page: Page) {
   await expect(sliderCaptcha).toBeVisible();
   await expect(sliderCaptchaAction).toBeVisible();
 
-  // 拖动验证码滑块
-  // 获取拖动按钮的位置
+  // Drag the captcha slider
+  // Get the bounding box of the draggable button
   const sliderCaptchaBox = await sliderCaptcha.boundingBox();
   if (!sliderCaptchaBox) throw new Error('滑块未找到');
 
   const actionBoundingBox = await sliderCaptchaAction.boundingBox();
   if (!actionBoundingBox) throw new Error('要拖动的按钮未找到');
 
-  // 计算起始位置和目标位置
-  const startX = actionBoundingBox.x + actionBoundingBox.width / 2; // div 中心的 x 坐标
-  const startY = actionBoundingBox.y + actionBoundingBox.height / 2; // div 中心的 y 坐标
+  // Calculate start and target positions
+  const startX = actionBoundingBox.x + actionBoundingBox.width / 2; // x coordinate of div center
+  const startY = actionBoundingBox.y + actionBoundingBox.height / 2; // y coordinate of div center
 
-  const targetX = startX + sliderCaptchaBox.width + actionBoundingBox.width; // 向右拖动容器的宽度
-  const targetY = startY; // y 坐标保持不变
+  const targetX = startX + sliderCaptchaBox.width + actionBoundingBox.width; // drag distance to the right
+  const targetY = startY; // y coordinate remains the same
 
-  // 模拟鼠标拖动
-  await page.mouse.move(startX, startY); // 移动到 action 的中心
-  await page.mouse.down(); // 按下鼠标
-  await page.mouse.move(targetX, targetY, { steps: 20 }); // 拖动到目标位置
-  await page.mouse.up(); // 松开鼠标
+  // Simulate mouse drag
+  await page.mouse.move(startX, startY); // Move to the center of the action
+  await page.mouse.down(); // Press the mouse
+  await page.mouse.move(targetX, targetY, { steps: 20 }); // Drag to the target position
+  await page.mouse.up(); // Release the mouse
 
-  // 在拖动后进行断言，检查action是否在预期位置,
+  // After dragging, assert that the action moved to the expected position
   const newActionBoundingBox = await sliderCaptchaAction.boundingBox();
   expect(newActionBoundingBox?.x).toBeGreaterThan(actionBoundingBox.x);
 
-  // 到这里已经校验成功，点击进行登录
+  // Verification succeeded — click to log in
   await page.waitForTimeout(300);
   await page.getByRole('button', { name: 'login' }).click();
 }

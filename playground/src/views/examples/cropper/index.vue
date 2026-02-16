@@ -57,7 +57,7 @@ const cropImage = async () => {
 };
 
 /**
- * 下载图片
+ * Download image
  */
 const downloadImage = () => {
   if (!cropperImg.value) return;
@@ -101,7 +101,7 @@ const downloadImage = () => {
             :height="600"
           />
 
-          <!-- 操作按钮组 -->
+          <!-- Operation button group -->
           <div class="cropper-btn-group">
             <Button :loading="cropLoading" @click="cropImage" type="primary">
               裁剪
@@ -111,7 +111,7 @@ const downloadImage = () => {
             </Button>
           </div>
 
-          <!-- 裁剪预览 -->
+          <!-- Crop preview -->
           <img
             v-if="cropperImg"
             class="h-full w-80"
@@ -124,7 +124,7 @@ const downloadImage = () => {
   </Page>
 </template>
 <style scoped>
-/* 比例展示区域 */
+/* Ratio display area */
 .cropper-ratio-display {
   @apply my-2.5 flex items-center justify-start gap-4;
 }
@@ -133,7 +133,7 @@ const downloadImage = () => {
   @apply text-sm font-medium;
 }
 
-/* 主裁剪区域 */
+/* Main crop area */
 .cropper-main-wrapper {
   @apply flex items-center gap-4;
 }

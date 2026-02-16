@@ -59,7 +59,7 @@ function createRequestClient(baseURL: string, options?: RequestClientOptions) {
     return token ? `Bearer ${token}` : null;
   }
 
-  // 请求头处理
+  // Request header handling
   client.addRequestInterceptor({
     fulfilled: async (config) => {
       const accessStore = useAccessStore();
@@ -70,7 +70,7 @@ function createRequestClient(baseURL: string, options?: RequestClientOptions) {
     },
   });
 
-  // 处理返回的响应数据格式
+  // Process the response data format
   client.addResponseInterceptor(
     defaultResponseInterceptor({
       codeField: 'code',
@@ -79,7 +79,7 @@ function createRequestClient(baseURL: string, options?: RequestClientOptions) {
     }),
   );
 
-  // token过期的处理
+  // Token expiration handling
   client.addResponseInterceptor(
     authenticateResponseInterceptor({
       client,
@@ -90,14 +90,14 @@ function createRequestClient(baseURL: string, options?: RequestClientOptions) {
     }),
   );
 
-  // 通用的错误处理,如果没有进入上面的错误处理逻辑，就会进入这里
+  // Common error handling. If the above error handling logic is not entered, it will enter here
   client.addResponseInterceptor(
     errorMessageResponseInterceptor((msg: string, error) => {
-      // 这里可以根据业务进行定制,你可以拿到 error 内的信息进行定制化处理，根据不同的 code 做不同的提示，而不是直接使用 message.error 提示 msg
-      // 当前mock接口返回的错误字段是 error 或者 message
+      // You can customize based on business needs. You can get information from the error and handle it customized, showing different prompts for different codes instead of directly using message.error
+      // The current mock interface returns error fields as 'error' or 'message'
       const responseData = error?.response?.data ?? {};
       const errorMessage = responseData?.error ?? responseData?.message ?? '';
-      // 如果没有错误信息，则会根据状态码进行提示
+      // If there is no error message, it will be prompted based on the status code
       message.error(errorMessage || msg);
     }),
   );

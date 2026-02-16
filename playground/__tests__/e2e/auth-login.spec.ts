@@ -8,12 +8,12 @@ test.beforeEach(async ({ page }) => {
 
 test.describe('Auth Login Page Tests', () => {
   test('check title and page elements', async ({ page }) => {
-    // 获取页面标题并断言标题包含 'Vben Admin'
+    // Get the page title and assert it contains 'Vben Admin'
     const title = await page.title();
     expect(title).toContain('Vben Admin');
   });
 
-  // 测试用例: 成功登录
+  // Test case: successful login
   test('should successfully login with valid credentials', async ({ page }) => {
     await authLogin(page);
   });

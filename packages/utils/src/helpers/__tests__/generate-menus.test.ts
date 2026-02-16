@@ -9,7 +9,7 @@ import { generateMenus } from '../generate-menus';
 // Nested route setup to test child inclusion and hideChildrenInMenu functionality
 
 describe('generateMenus', () => {
-  // 模拟路由数据
+  // Mock route data
   const mockRoutes = [
     {
       meta: { icon: 'home-icon', title: '首页' },
@@ -30,7 +30,7 @@ describe('generateMenus', () => {
     },
   ] as RouteRecordRaw[];
 
-  // 模拟 Vue 路由器实例
+  // Mock Vue router instance
   const mockRouter = {
     getRoutes: vi.fn(() => [
       { name: 'home', path: '/home' },

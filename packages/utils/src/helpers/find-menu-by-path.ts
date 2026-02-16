@@ -17,9 +17,9 @@ function findMenuByPath(
 }
 
 /**
- * 查找根菜单
- * @param menus
- * @param path
+ * Find the root menu by path
+ * @param menus - menu list
+ * @param path - target path
  */
 function findRootMenuByPath(menus: MenuRecordRaw[], path?: string, level = 0) {
   const findMenu = findMenuByPath(menus, path);

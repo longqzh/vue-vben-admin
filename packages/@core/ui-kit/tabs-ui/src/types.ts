@@ -10,56 +10,56 @@ export type TabsEmits = {
 export interface TabsProps {
   active?: string;
   /**
-   * @zh_CN content class
+   * Content class
    * @default tabs-chrome
    */
   contentClass?: string;
   /**
-   * @zh_CN 右键菜单
+   * Context menu items
    */
   contextMenus?: (data: any) => IContextMenuItem[];
   /**
-   * @zh_CN 是否可以拖拽
+   * Whether dragging is enabled
    */
   draggable?: boolean;
   /**
-   * @zh_CN 间隙
+   * Gap between tabs
    * @default 7
-   * 仅限 tabs-chrome
+   * Only applies to "tabs-chrome"
    */
   gap?: number;
   /**
-   * @zh_CN tab 最大宽度
-   * 仅限 tabs-chrome
+   * Maximum tab width
+   * Only applies to "tabs-chrome"
    */
   maxWidth?: number;
   /**
-   * @zh_CN 点击中键时关闭Tab
+   * Close tab on middle-click
    */
   middleClickToClose?: boolean;
 
   /**
-   * @zh_CN tab最小宽度
-   * 仅限 tabs-chrome
+   * Minimum tab width
+   * Only applies to "tabs-chrome"
    */
   minWidth?: number;
 
   /**
-   * @zh_CN 是否显示图标
+   * Whether to show icons
    */
   showIcon?: boolean;
   /**
-   * @zh_CN 标签页风格
+   * Tabs style type
    */
   styleType?: TabsStyleType;
 
   /**
-   * @zh_CN 选项卡数据
+   * Tabs data
    */
   tabs?: TabDefinition[];
 
   /**
-   * @zh_CN 是否响应滚轮事件
+   * Whether to respond to wheel events
    */
   wheelable?: boolean;
 }

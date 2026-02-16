@@ -49,7 +49,7 @@ export default eventHandler(async (event) => {
   await sleep(600);
 
   const { page, pageSize, sortBy, sortOrder } = getQuery(event);
-  // 规范化分页参数，处理 string[]
+  // Normalize pagination parameters, handle string[]
   const pageRaw = Array.isArray(page) ? page[0] : page;
   const pageSizeRaw = Array.isArray(pageSize) ? pageSize[0] : pageSize;
   const pageNumber = Math.max(
@@ -62,18 +62,18 @@ export default eventHandler(async (event) => {
   );
   const listData = structuredClone(mockData);
 
-  // 规范化 query 入参，兼容 string[]
+  // Normalize query params, support string[]
   const sortKeyRaw = Array.isArray(sortBy) ? sortBy[0] : sortBy;
   const sortOrderRaw = Array.isArray(sortOrder) ? sortOrder[0] : sortOrder;
-  // 检查 sortBy 是否是 listData 元素的合法属性键
+  // Check if sortBy is a valid property key of listData items
   if (
     typeof sortKeyRaw === 'string' &&
     listData[0] &&
     Object.prototype.hasOwnProperty.call(listData[0], sortKeyRaw)
   ) {
-    // 定义数组元素的类型
+    // Define the array item type
     type ItemType = (typeof listData)[0];
-    const sortKey = sortKeyRaw as keyof ItemType; // 将 sortBy 断言为合法键
+    const sortKey = sortKeyRaw as keyof ItemType; // Assert sortBy as a valid key
     const isDesc = sortOrderRaw === 'desc';
     listData.sort((a, b) => {
       const aValue = a[sortKey] as unknown;

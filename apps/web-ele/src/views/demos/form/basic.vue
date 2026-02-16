@@ -10,13 +10,13 @@ import { getAllMenusApi } from '#/api';
 
 const [Form, formApi] = useVbenForm({
   commonConfig: {
-    // 所有表单项
+    // All form fields
     componentProps: {
       class: 'w-full',
     },
   },
   layout: 'horizontal',
-  // 大屏一行显示3个，中屏一行显示2个，小屏一行显示1个
+  // Large screen: 3 items per row, medium screen: 2 items per row, small screen: 1 item per row
   // wrapperClass: 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3',
   handleSubmit: (values) => {
     ElMessage.success(`表单数据：${JSON.stringify(values)}`);
@@ -28,39 +28,39 @@ const [Form, formApi] = useVbenForm({
       label: 'IconPicker',
     },
     {
-      // 组件需要在 #/adapter.ts内注册，并加上类型
+      // Components need to be registered in #/adapter.ts and add types
       component: 'ApiSelect',
-      // 对应组件的参数
+      // Parameters for the corresponding component
       componentProps: {
-        // 菜单接口转options格式
+        // Convert menu interface to options format
         afterFetch: (data: { name: string; path: string }[]) => {
           return data.map((item: any) => ({
             label: item.name,
             value: item.path,
           }));
         },
-        // 菜单接口
+        // Menu API
         api: getAllMenusApi,
       },
-      // 字段名
+      // Field name
       fieldName: 'api',
-      // 界面显示的label
+      // Label displayed in the interface
       label: 'ApiSelect',
     },
     {
       component: 'ApiTreeSelect',
-      // 对应组件的参数
+      // Parameters for the corresponding component
       componentProps: {
-        // 菜单接口
+        // Menu API
         api: getAllMenusApi,
         childrenField: 'children',
-        // 菜单接口转options格式
+        // Convert menu interface to options format
         labelField: 'name',
         valueField: 'path',
       },
-      // 字段名
+      // Field name
       fieldName: 'apiTree',
-      // 界面显示的label
+      // Label displayed in the interface
       label: 'ApiTreeSelect',
     },
     {

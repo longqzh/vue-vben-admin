@@ -395,7 +395,7 @@ export function getMenuIds(menus: any[]) {
 }
 
 /**
- * 时区选项
+ * Timezone options
  */
 export const TIME_ZONE_OPTIONS: TimezoneOption[] = [
   {

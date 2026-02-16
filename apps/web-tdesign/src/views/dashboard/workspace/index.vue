@@ -25,9 +25,9 @@ import AnalyticsVisitsSource from '../analytics/analytics-visits-source.vue';
 
 const userStore = useUserStore();
 
-// 这是一个示例数据，实际项目中需要根据实际情况进行调整
-// url 也可以是内部路由，在 navTo 方法中识别处理，进行内部跳转
-// 例如：url: /dashboard/workspace
+// This is sample data. In actual projects, adjustments should be made according to the actual situation
+// url can also be an internal route, identified and processed in the navTo method for internal navigation
+// For example: url: /dashboard/workspace
 const projectItems: WorkbenchProjectItem[] = [
   {
     color: '',
@@ -85,7 +85,7 @@ const projectItems: WorkbenchProjectItem[] = [
   },
 ];
 
-// 同样，这里的 url 也可以使用以 http 开头的外部链接
+// Similarly, the url here can also use external links starting with http
 const quickNavItems: WorkbenchQuickNavItem[] = [
   {
     color: '#1fdaca',
@@ -109,7 +109,7 @@ const quickNavItems: WorkbenchQuickNavItem[] = [
     color: '#3fb27f',
     icon: 'ion:settings-outline',
     title: '系统管理',
-    url: '/demos/features/login-expired', // 这里的 URL 是示例，实际项目中需要根据实际情况进行调整
+    url: '/demos/features/login-expired', // The URL here is an example. In actual projects, adjustments should be made according to the actual situation
   },
   {
     color: '#4daf1bc9',
@@ -216,8 +216,7 @@ const trendItems: WorkbenchTrendItem[] = [
 
 const router = useRouter();
 
-// 这是一个示例方法，实际项目中需要根据实际情况进行调整
-// This is a sample method, adjust according to the actual project requirements
+// This is a sample method. In actual projects, adjustments should be made according to the actual situation
 function navTo(nav: WorkbenchProjectItem | WorkbenchQuickNavItem) {
   if (nav.url?.startsWith('http')) {
     openWindow(nav.url);

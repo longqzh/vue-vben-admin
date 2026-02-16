@@ -6,8 +6,8 @@ interface NotificationItem {
   message: string;
   title: string;
   /**
-   * 跳转链接，可以是路由路径或完整 URL
-   * @example '/dashboard' 或 'https://example.com'
+   * Redirect link; can be a router path or a full URL.
+   * @example '/dashboard' or 'https://example.com'
    */
   link?: string;
   query?: Record<string, any>;

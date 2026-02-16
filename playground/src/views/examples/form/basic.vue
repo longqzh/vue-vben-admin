@@ -18,7 +18,7 @@ import DocButton from '../doc-button.vue';
 
 const keyword = ref('');
 const fetching = ref(false);
-// 模拟远程获取数据
+// Simulate remote data fetching
 function fetchRemoteOptions({ keyword = '选项' }: Record<string, any>) {
   fetching.value = true;
   return new Promise((resolve) => {
@@ -34,84 +34,86 @@ function fetchRemoteOptions({ keyword = '选项' }: Record<string, any>) {
 }
 
 const [BaseForm, baseFormApi] = useVbenForm({
-  // 所有表单项共用，可单独在表单内覆盖
+  // Shared by all form items; can be overridden individually within the form
   commonConfig: {
-    // 在label后显示一个冒号
+    // Display a colon after the label
     colon: true,
-    // 所有表单项
+    // All form items
     componentProps: {
       class: 'w-full',
     },
   },
   fieldMappingTime: [['rangePicker', ['startTime', 'endTime'], 'YYYY-MM-DD']],
-  // 提交函数
+  // Submission function
   handleSubmit: onSubmit,
   handleValuesChange(_values, fieldsChanged) {
-    message.info(`表单以下字段发生变化：${fieldsChanged.join('，')}`);
+    message.info(
+      `The following form fields have changed: ${fieldsChanged.join(', ')}`,
+    );
   },
 
-  // 垂直布局，label和input在不同行，值为vertical
-  // 水平布局，label和input在同一行
+  // Vertical layout: label and input are on different lines; value is 'vertical'
+  // Horizontal layout: label and input are on the same line
   layout: 'horizontal',
   schema: [
     {
-      // 组件需要在 #/adapter.ts内注册，并加上类型
+      // Components need to be registered in #/adapter.ts with types
       component: 'Input',
-      // 对应组件的参数
+      // Parameters for the corresponding component
       componentProps: {
         placeholder: '请输入用户名',
       },
-      // 字段名
+      // Field name
       fieldName: 'username',
-      // 界面显示的label
+      // Label displayed on the interface
       label: '字符串',
       rules: 'required',
     },
     {
-      // 组件需要在 #/adapter.ts内注册，并加上类型
+      // Components need to be registered in #/adapter.ts with types
       component: 'ApiSelect',
-      // 对应组件的参数
+      // Parameters for the corresponding component
       componentProps: {
-        // 菜单接口转options格式
+        // Convert menu interface to options format
         afterFetch: (data: { name: string; path: string }[]) => {
           return data.map((item: any) => ({
             label: item.name,
             value: item.path,
           }));
         },
-        // 菜单接口
+        // Menu interface
         api: getAllMenusApi,
         autoSelect: 'first',
       },
-      // 字段名
+      // Field name
       fieldName: 'api',
-      // 界面显示的label
+      // Label displayed on the interface
       label: 'ApiSelect',
     },
     {
       component: 'ApiSelect',
-      // 对应组件的参数
+      // Parameters for the corresponding component
       componentProps: () => {
         return {
           api: fetchRemoteOptions,
-          // 禁止本地过滤
+          // Disable local filtering
           filterOption: false,
-          // 如果正在获取数据，使用插槽显示一个loading
+          // If data is being fetched, use a slot to display a loading spinner
           notFoundContent: fetching.value ? undefined : null,
-          // 搜索词变化时记录下来， 使用useDebounceFn防抖。
+          // Record search terms when they change; use useDebounceFn for debouncing.
           onSearch: useDebounceFn((value: string) => {
             keyword.value = value;
           }, 300),
-          // 远程搜索参数。当搜索词变化时，params也会更新
+          // Remote search parameters; params update when the search term changes.
           params: {
             keyword: keyword.value || undefined,
           },
           showSearch: true,
         };
       },
-      // 字段名
+      // Field name
       fieldName: 'remoteSearch',
-      // 界面显示的label
+      // Label displayed on the interface
       label: '远程搜索',
       renderComponentContent: () => {
         return {
@@ -122,18 +124,18 @@ const [BaseForm, baseFormApi] = useVbenForm({
     },
     {
       component: 'ApiTreeSelect',
-      // 对应组件的参数
+      // Parameters for the corresponding component
       componentProps: {
-        // 菜单接口
+        // Menu interface
         api: getAllMenusApi,
-        // 菜单接口转options格式
+        // Convert menu interface to options format
         labelField: 'name',
         valueField: 'path',
         childrenField: 'children',
       },
-      // 字段名
+      // Field name
       fieldName: 'apiTree',
-      // 界面显示的label
+      // Label displayed on the interface
       label: 'ApiTreeSelect',
     },
     {
@@ -336,19 +338,19 @@ const [BaseForm, baseFormApi] = useVbenForm({
     {
       component: 'Upload',
       componentProps: {
-        // 更多属性见：https://ant.design/components/upload-cn
+        // For more properties, see: https://ant.design/components/upload-cn
         accept: '.png,.jpg,.jpeg',
-        // 自动携带认证信息
+        // Automatically carry authentication information
         customRequest: upload_file,
         disabled: false,
         maxCount: 1,
-        // 单位：MB
+        // Unit: MB
         maxSize: 2,
         multiple: false,
         showUploadList: true,
-        // 上传列表的内建样式，支持四种基本样式 text, picture, picture-card 和 picture-circle
+        // Built-in styles for the upload list; supports four basic styles: text, picture, picture-card, and picture-circle
         listType: 'picture-card',
-        // onChange事件已被重写，如需自定义请在此基础上扩展
+        // The onChange event has been overridden; if customization is needed, please extend it based on this.
         handleChange: ({ file }: { file: UploadFile }) => {
           const { name, status } = file;
           if (status === 'done') {
@@ -375,9 +377,9 @@ const [BaseForm, baseFormApi] = useVbenForm({
         maxCount: 1,
         maxSize: 2,
         listType: 'picture-card',
-        // 是否启用图片裁剪(多选或者非图片不唤起裁剪框)
+        // Whether to enable image cropping (cropping box is not triggered for multiple selections or non-image files)
         crop: true,
-        // 裁剪比例
+        // Crop aspect ratio
         aspectRatio: '1:1',
       },
       fieldName: 'cropImage',
@@ -390,7 +392,7 @@ const [BaseForm, baseFormApi] = useVbenForm({
       rules: 'selectRequired',
     },
   ],
-  // 大屏一行显示3个，中屏一行显示2个，小屏一行显示1个
+  // Display 3 items per row on large screens, 2 on medium screens, and 1 on small screens
   wrapperClass: 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3',
 });
 
@@ -431,7 +433,7 @@ function onSubmit(values: Record<string, any>) {
     });
     return;
   }
-  // 如果需要可提交前替换为需要的urls
+  // If necessary, replace with required URLs before submission
   values.files = doneFiles.map((file) => file.response?.url || file.url);
   values.cropImage = doneCrop.map((file) => file.response?.url || file.url);
   message.success({
@@ -441,7 +443,7 @@ function onSubmit(values: Record<string, any>) {
 
 function handleSetFormValue() {
   /**
-   * 设置表单值(多个)
+   * Set form values (multiple)
    */
   baseFormApi.setValues({
     checkboxGroup: ['1'],
@@ -467,7 +469,7 @@ function handleSetFormValue() {
     username: '1',
   });
 
-  // 设置单个表单值
+  // Set single form value
   baseFormApi.setFieldValue('checkbox', true);
 }
 </script>

@@ -11,17 +11,17 @@ import { useAuthStore } from '#/store';
 import { generateAccess } from './access';
 
 /**
- * 通用守卫配置
+ * Common guard configuration
  * @param router
  */
 function setupCommonGuard(router: Router) {
-  // 记录已经加载的页面
+  // Track pages that have already been loaded
   const loadedPaths = new Set<string>();
 
   router.beforeEach((to) => {
     to.meta.loaded = loadedPaths.has(to.path);
 
-    // 页面加载进度条
+    // Page loading progress bar
     if (!to.meta.loaded && preferences.transition.progress) {
       startProgress();
     }
@@ -29,11 +29,11 @@ function setupCommonGuard(router: Router) {
   });
 
   router.afterEach((to) => {
-    // 记录页面是否加载,如果已经加载，后续的页面切换动画等效果不在重复执行
+    // Track whether the page is loaded. If already loaded, subsequent page switching animations and other effects will not be executed again
 
     loadedPaths.add(to.path);
 
-    // 关闭页面加载进度条
+    // Close the page loading progress bar
     if (preferences.transition.progress) {
       stopProgress();
     }
@@ -41,7 +41,7 @@ function setupCommonGuard(router: Router) {
 }
 
 /**
- * 权限访问守卫配置
+ * Permission access guard configuration
  * @param router
  */
 function setupAccessGuard(router: Router) {
@@ -50,7 +50,7 @@ function setupAccessGuard(router: Router) {
     const userStore = useUserStore();
     const authStore = useAuthStore();
 
-    // 基本路由，这些路由不需要进入权限拦截
+    // Basic routes that do not need to go through permission interception
     if (coreRouteNames.includes(to.name as string)) {
       if (to.path === LOGIN_PATH && accessStore.accessToken) {
         return decodeURIComponent(
@@ -62,48 +62,48 @@ function setupAccessGuard(router: Router) {
       return true;
     }
 
-    // accessToken 检查
+    // AccessToken check
     if (!accessStore.accessToken) {
-      // 明确声明忽略权限访问权限，则可以访问
+      // If explicitly declared to ignore access permissions, access is allowed
       if (to.meta.ignoreAccess) {
         return true;
       }
 
-      // 没有访问权限，跳转登录页面
+      // No access permission, redirect to login page
       if (to.fullPath !== LOGIN_PATH) {
         return {
           path: LOGIN_PATH,
-          // 如不需要，直接删除 query
+          // If not needed, delete query directly
           query:
             to.fullPath === preferences.app.defaultHomePath
               ? {}
               : { redirect: encodeURIComponent(to.fullPath) },
-          // 携带当前跳转的页面，登录后重新跳转该页面
+          // Carry the current page to jump to and redirect to it after login
           replace: true,
         };
       }
       return to;
     }
 
-    // 是否已经生成过动态路由
+    // Whether dynamic routes have been generated
     if (accessStore.isAccessChecked) {
       return true;
     }
 
-    // 生成路由表
-    // 当前登录用户拥有的角色标识列表
+    // Generate route table
+    // Role identifier list for the currently logged-in user
     const userInfo = userStore.userInfo || (await authStore.fetchUserInfo());
     const userRoles = userInfo.roles ?? [];
 
-    // 生成菜单和路由
+    // Generate menu and routes
     const { accessibleMenus, accessibleRoutes } = await generateAccess({
       roles: userRoles,
       router,
-      // 则会在菜单中显示，但是访问会被重定向到403
+      // It will be displayed in the menu, but access will be redirected to 403
       routes: accessRoutes,
     });
 
-    // 保存菜单信息和路由信息
+    // Save menu information and route information
     accessStore.setAccessMenus(accessibleMenus);
     accessStore.setAccessRoutes(accessibleRoutes);
     accessStore.setIsAccessChecked(true);
@@ -120,13 +120,13 @@ function setupAccessGuard(router: Router) {
 }
 
 /**
- * 项目守卫配置
+ * Project guard configuration
  * @param router
  */
 function createRouterGuard(router: Router) {
-  /** 通用 */
+  /** Common */
   setupCommonGuard(router);
-  /** 权限访问 */
+  /** Access control */
   setupAccessGuard(router);
 }
 

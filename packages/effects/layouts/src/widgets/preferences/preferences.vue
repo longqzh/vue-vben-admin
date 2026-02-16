@@ -16,8 +16,8 @@ const [Drawer, drawerApi] = useVbenDrawer({
 });
 
 /**
- * preferences 转成 vue props
- * preferences.widget.fullscreen=>widgetFullscreen
+ * Convert `preferences` into Vue props
+ * e.g. preferences.widget.fullscreen => widgetFullscreen
  */
 const attrs = computed(() => {
   const result: Record<string, any> = {};
@@ -30,8 +30,8 @@ const attrs = computed(() => {
 });
 
 /**
- * preferences 转成 vue listener
- * preferences.widget.fullscreen=>@update:widgetFullscreen
+ * Convert `preferences` into Vue listeners
+ * e.g. preferences.widget.fullscreen => @update:widgetFullscreen
  */
 const listen = computed(() => {
   const result: Record<string, any> = {};
