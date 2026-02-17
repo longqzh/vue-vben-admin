@@ -1,30 +1,30 @@
-# 主题
+# Theme
 
-框架基于 [shadcn-vue](https://www.shadcn-vue.com/themes.html) 和 [tailwindcss](https://tailwindcss.com/) 构建，提供了丰富的主题配置，可以通过简单的配置实现各种主题切换，满足个性化需求。您可以选择使用 CSS 变量或 Tailwind CSS 实用程序类进行主题设置。
+The framework is built on [shadcn-vue](https://www.shadcn-vue.com/themes.html) and [tailwindcss](https://tailwindcss.com/), providing rich theme configuration. You can achieve various theme switches through simple configuration to meet personalized needs. You can choose to use CSS variables or Tailwind CSS utility classes for theme settings.
 
-## Css 变量
+## CSS Variables
 
-项目遵循 [shadcn-vue](https://www.shadcn-vue.com/themes.html) 的主题配置，示例：
+The project follows the theme configuration of [shadcn-vue](https://www.shadcn-vue.com/themes.html), example:
 
 ```html
 <div class="bg-background text-foreground" />
 ```
 
-我们对颜色使用一个简单的约定。`background`变量用于组件的背景颜色，`foreground`变量用于文本颜色。
+We use a simple convention for colors. The `background` variable is used for the background color of components, and the `foreground` variable is used for text color.
 
-以下组件的`background`将为`hsl(var(--primary))`，`foreground`将为`hsl(var(--primary-foreground))`。
+The following components' `background` will be `hsl(var(--primary))`, and `foreground` will be `hsl(var(--primary-foreground))`.
 
-## 详细的CSS变量列表
+## Detailed CSS Variable List
 
-::: warning 注意
+::: warning Note
 
-css 变量内的颜色，必须使用 `hsl` 格式，如 `0 0% 100%`，不需要加 `hsl()`和 `，`。
+Colors in CSS variables must use `hsl` format, such as `0 0% 100%`, without adding `hsl()` and commas.
 
 :::
 
-你可以查看下面的CSS变量列表，以了解所有可用的变量。
+You can view the CSS variable list below to learn about all available variables.
 
-::: details 默认主题 css 变量
+::: details Default Theme CSS Variables
 
 ```css
 :root {
@@ -36,7 +36,7 @@ css 变量内的颜色，必须使用 `hsl` 格式，如 `0 0% 100%`，不需要
   /* Default background color of <body />...etc */
   --background: 0 0% 100%;
 
-  /* 主体区域背景色 */
+  /* Main content area background color */
   --background-deep: 216 20.11% 95.47%;
   --foreground: 210 6% 21%;
 
@@ -52,7 +52,7 @@ css 变量内的颜色，必须使用 `hsl` 格式，如 `0 0% 100%`，不需要
   --muted: 210 40% 96.1%;
   --muted-foreground: 215.4 16.3% 46.9%;
 
-  /* 主题颜色 */
+  /* Theme color */
 
   --primary: 212 100% 45%;
   --primary-foreground: 0 0% 98%;
@@ -102,10 +102,10 @@ css 变量内的颜色，必须使用 `hsl` 格式，如 `0 0% 100%`，不需要
 
   /* ============= custom ============= */
 
-  /* 遮罩颜色 */
+  /* Overlay color */
   --overlay: 0deg 0% 0% / 30%;
 
-  /* 基本文字大小 */
+  /* Base font size */
   --font-size-base: 16px;
 
   /* =============component & UI============= */
@@ -125,7 +125,7 @@ css 变量内的颜色，必须使用 `hsl` 格式，如 `0 0% 100%`，不需要
 
 :::
 
-::: details 默认主题黑暗模式 css 变量
+::: details Default Theme Dark Mode CSS Variables
 
 ```css
 .dark,
@@ -134,7 +134,7 @@ css 变量内的颜色，必须使用 `hsl` 格式，如 `0 0% 100%`，不需要
   /* Default background color of <body />...etc */
   --background: 222.34deg 10.43% 12.27%;
 
-  /* 主体区域背景色 */
+  /* Main content area background color */
   --background-deep: 220deg 13.06% 9%;
   --foreground: 0 0% 95%;
 
@@ -152,7 +152,7 @@ css 变量内的颜色，必须使用 `hsl` 格式，如 `0 0% 100%`，不需要
   --muted: 220deg 6.82% 17.25%;
   --muted-foreground: 215 20.2% 65.1%;
 
-  /* 主题颜色 */
+  /* Theme color */
 
   /* --primary: 245 82% 67%; */
   --primary-foreground: 0 0% 98%;
@@ -172,7 +172,7 @@ css 变量内的颜色，必须使用 `hsl` 格式，如 `0 0% 100%`，不需要
   --warning: 42 84% 61%;
   --warning-foreground: 0 0% 98%;
 
-  /* 颜色次要 */
+  /* Secondary color */
   --secondary: 240 5% 17%;
   --secondary-foreground: 0 0% 98%;
 
@@ -196,15 +196,15 @@ css 变量内的颜色，必须使用 `hsl` 格式，如 `0 0% 100%`，不需要
   /* Used for focus ring */
   --ring: 222.2 84% 4.9%;
 
-  /* 基本圆角大小 */
+  /* Base border radius */
   --radius: 0.5rem;
 
   /* ============= Custom ============= */
 
-  /* 遮罩颜色 */
+  /* Overlay color */
   --overlay: 0deg 0% 0% / 40%;
 
-  /* 基本文字大小 */
+  /* Base font size */
   --font-size-base: 16px;
 
   /* =============component & UI============= */
@@ -220,20 +220,19 @@ css 变量内的颜色，必须使用 `hsl` 格式，如 `0 0% 100%`，不需要
 
 :::
 
-## 覆盖默认的 CSS 变量
+## Overriding Default CSS Variables
 
-你只需要在你的项目中覆盖你想要修改的 CSS 变量即可。例如，要更改默认卡片背景色，你可以在你的 CSS 文件中添加以下内容进行覆盖：
+You only need to override the CSS variables you want to modify in your project. For example, to change the default card background color, you can add the following content to your CSS file:
 
-### 默认主题下
+### Default Theme
 
 ```css
 :root {
-  /* Background color for <Card /> */
   --card: 0 0% 30%;
 }
 ```
 
-### 黑暗模式下
+### Dark Mode
 
 ```css
 .dark,
@@ -244,17 +243,17 @@ css 变量内的颜色，必须使用 `hsl` 格式，如 `0 0% 100%`，不需要
 }
 ```
 
-## 更改品牌主色
+## Changing Brand Primary Color
 
 ::: tip
 
-- 需要使用 `hsl` 格式颜色格式。
-- 修改后需要清空缓存才可生效。
-- 你可以借助 [第三方工具](https://www.w3schools.com/colors/colors_hsl.asp)来转换颜色。
+- Must use HSL color format.
+- Need to clear cache after modification to take effect.
+- You can use third-party tools to convert colors.
 
 :::
 
-只需要在应用目录下的`preferences.ts`，自定义配置主色即可：
+Just customize the primary color in the application's `preferences.ts`:
 
 ```ts
 import { defineOverridesPreferences } from '@vben/preferences';
@@ -262,21 +261,21 @@ import { defineOverridesPreferences } from '@vben/preferences';
 export const overridesPreferences = defineOverridesPreferences({
   // overrides
   theme: {
-    // 错误色
+    // Error color
     colorDestructive: 'hsl(348 100% 61%)',
-    // 主题色
+    // Theme color
     colorPrimary: 'hsl(212 100% 45%)',
-    // 成功色
+    // Success color
     colorSuccess: 'hsl(144 57% 58%)',
-    // 警告色
+    // Warning color
     colorWarning: 'hsl(42 84% 61%)',
   },
 });
 ```
 
-## 内置主题
+## Built-in Themes
 
-框架中内置了多种主题，你可以在`preferences.ts`中进行配置：
+The framework has multiple built-in themes, you can configure them in `preferences.ts`:
 
 ```ts
 import { defineOverridesPreferences } from '@vben/preferences';
@@ -289,11 +288,11 @@ export const overridesPreferences = defineOverridesPreferences({
 });
 ```
 
-### 内置主题列表
+### Built-in Theme List
 
-框架内置了 16种主题，且还支持自定义主题。理论上，你可以无限制的扩展主题。
+The framework has 16 built-in themes and also supports custom themes. In theory, you can extend themes without limit.
 
-::: details 内置主题类型列表
+::: details Built-in Theme Type List
 
 ```ts
 type BuiltinThemeType =
@@ -319,7 +318,7 @@ type BuiltinThemeType =
 
 :::
 
-::: details 内置主题css变量 - light
+::: details Built-in Theme CSS Variables - Light
 
 ```css
 :root {
@@ -331,7 +330,7 @@ type BuiltinThemeType =
   /* Default background color of <body />...etc */
   --background: 0 0% 100%;
 
-  /* 主体区域背景色 */
+  /* Main content area background color */
   --background-deep: 216 20.11% 95.47%;
   --foreground: 222 84% 5%;
 
@@ -351,7 +350,7 @@ type BuiltinThemeType =
   --muted: 240 4.8% 95.9%;
   --muted-foreground: 240 3.8% 46.1%;
 
-  /* 主题颜色 */
+  /* Theme color */
 
   --primary: 212 100% 45%;
   --primary-foreground: 0 0% 98%;
@@ -401,10 +400,10 @@ type BuiltinThemeType =
 
   /* ============= custom ============= */
 
-  /* 遮罩颜色 */
+  /* Overlay color */
   --overlay: 0deg 0% 0% / 30%;
 
-  /* 基本文字大小 */
+  /* Base font size */
   --font-size-base: 16px;
 
   /* =============component & UI============= */
@@ -697,7 +696,7 @@ type BuiltinThemeType =
 
 :::
 
-::: details 内置主题css变量 - dark
+::: details Built-in Theme CSS Variables - Dark
 
 ```css
 .dark,
@@ -706,7 +705,7 @@ type BuiltinThemeType =
   /* Default background color of <body />...etc */
   --background: 222.34deg 10.43% 12.27%;
 
-  /* 主体区域背景色 */
+  /* Main content area background color */
   --background-deep: 220deg 13.06% 9%;
   --foreground: 0 0% 95%;
 
@@ -729,7 +728,7 @@ type BuiltinThemeType =
   --muted: 240 3.7% 15.9%;
   --muted-foreground: 240 5% 64.9%;
 
-  /* 主题颜色 */
+  /* Theme color */
 
   /* --primary: 245 82% 67%; */
   --primary-foreground: 0 0% 98%;
@@ -749,7 +748,7 @@ type BuiltinThemeType =
   --warning: 42 84% 61%;
   --warning-foreground: 0 0% 98%;
 
-  /* 颜色次要 */
+  /* Secondary color */
   --secondary: 240 5% 17%;
   --secondary-foreground: 0 0% 98%;
 
@@ -773,15 +772,15 @@ type BuiltinThemeType =
   /* Used for focus ring */
   --ring: 222.2 84% 4.9%;
 
-  /* 基本圆角大小 */
+  /* Base border radius */
   --radius: 0.5rem;
 
   /* ============= Custom ============= */
 
-  /* 遮罩颜色 */
+  /* Overlay color */
   --overlay: 0deg 0% 0% / 40%;
 
-  /* 基本文字大小 */
+  /* Base font size */
   --font-size-base: 16px;
 
   /* =============component & UI============= */
@@ -1137,11 +1136,11 @@ type BuiltinThemeType =
 
 :::
 
-## 新增主题
+## Adding New Themes
 
-想要新增主题，只需按照以下步骤进行：
+To add a new theme, just follow these steps:
 
-- 在应用的 `src/preferences.ts`内新增一个主题配置。
+- Add a new theme configuration in the application's `src/preferences.ts`.
 
 ```ts
 import { defineOverridesPreferences } from '@vben/preferences';
@@ -1154,7 +1153,7 @@ export const overridesPreferences = defineOverridesPreferences({
 });
 ```
 
-- 在你的css文件中，新增主题的css变量。
+- Add the new theme's CSS variables in your CSS file.
 
 ```css
 /* light */
@@ -1205,9 +1204,9 @@ export const overridesPreferences = defineOverridesPreferences({
 }
 ```
 
-## 黑暗模式
+## Dark Mode
 
-框架中内置了多种主题，你可以在`preferences.ts`中进行配置，黑暗主题同样会读取css变量来进行配置：
+The framework has multiple built-in themes, you can configure them in `preferences.ts`. The dark theme will also read CSS variables for configuration:
 
 ```ts
 import { defineOverridesPreferences } from '@vben/preferences';
@@ -1220,11 +1219,11 @@ export const overridesPreferences = defineOverridesPreferences({
 });
 ```
 
-## 自定义侧边栏颜色
+## Customizing Sidebar Color
 
-侧边栏颜色通过`--sidebar`变量来配置
+Sidebar color is configured via the `--sidebar` variable
 
-### 默认主题下
+### Default Theme
 
 ```css
 :root {
@@ -1232,7 +1231,7 @@ export const overridesPreferences = defineOverridesPreferences({
 }
 ```
 
-### 黑暗模式下
+### Dark Mode
 
 ```css
 .dark,
@@ -1242,11 +1241,11 @@ export const overridesPreferences = defineOverridesPreferences({
 }
 ```
 
-## 自定义顶栏颜色
+## Customizing Header Color
 
-侧边栏颜色通过`--header`变量来配置
+Header color is configured via the `--header` variable
 
-### 默认主题下
+### Default Theme
 
 ```css
 :root {
@@ -1254,7 +1253,7 @@ export const overridesPreferences = defineOverridesPreferences({
 }
 ```
 
-### 黑暗模式下
+### Dark Mode
 
 ```css
 .dark,
@@ -1264,9 +1263,9 @@ export const overridesPreferences = defineOverridesPreferences({
 }
 ```
 
-## 色弱模式
+## Color Blindness Mode
 
-一般用于特殊场景，将设置为色弱模式，你可以在`preferences.ts`中进行配置：
+Generally used for special scenarios, set to color blindness mode. You can configure it in `preferences.ts`:
 
 ```ts
 import { defineOverridesPreferences } from '@vben/preferences';
@@ -1279,9 +1278,9 @@ export const overridesPreferences = defineOverridesPreferences({
 });
 ```
 
-## 灰色模式
+## Grayscale Mode
 
-一般用于特殊场景，将网页置灰，你可以在`preferences.ts`中进行配置：
+Generally used for special scenarios, to grayscale the webpage. You can configure it in `preferences.ts`:
 
 ```ts
 import { defineOverridesPreferences } from '@vben/preferences';

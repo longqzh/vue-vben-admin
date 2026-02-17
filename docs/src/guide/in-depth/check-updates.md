@@ -1,8 +1,8 @@
-# 检查更新
+# Check for Updates
 
-## 介绍
+## Introduction
 
-当网站有更新时，您可能需要检查更新。框架提供了这一功能，通过定时检查更新，您可以在应用的 preferences.ts 文件中配置 `checkUpdatesInterval`和 `enableCheckUpdates` 字段，以开启和设置检查更新的时间间隔（单位：分钟）。
+When a website is updated, you may need to check for updates. The framework provides this functionality. By periodically checking for updates, you can configure the `checkUpdatesInterval` and `enableCheckUpdates` fields in the application's preferences.ts file to enable and set the check interval (in minutes).
 
 ```ts
 import { defineOverridesPreferences } from '@vben/preferences';
@@ -10,26 +10,26 @@ import { defineOverridesPreferences } from '@vben/preferences';
 export const overridesPreferences = defineOverridesPreferences({
   // overrides
   app: {
-    // 是否开启检查更新
+    // Whether to enable update checking
     enableCheckUpdates: true,
-    // 检查更新的时间间隔，单位为分钟
+    // Check interval in minutes
     checkUpdatesInterval: 1,
   },
 });
 ```
 
-## 效果
+## Effect
 
-检测到更新时，会弹出提示框，询问用户是否刷新页面：
+When an update is detected, a prompt box will pop up asking the user whether to refresh the page:
 
 ![check-updates](/guide/update-notice.png)
 
-## 替换为其他检查更新方式
+## Replace with Other Update Checking Methods
 
-如果需要通过其他方式检查更新，例如通过接口来更灵活地控制更新逻辑（如强制刷新、显示更新内容等），你可以通过修改 `@vben/layouts` 下面的 `src/widgets/check-updates/check-updates.vue`文件来实现。
+If you need to check for updates in other ways, such as through an interface to more flexibly control the update logic (e.g., forced refresh, displaying update content, etc.), you can modify the `src/widgets/check-updates/check-updates.vue` file under `@vben/layouts`.
 
 ```ts
-// 这里可以替换为你的检查更新逻辑
+// You can replace this with your own update checking logic
 async function getVersionTag() {
   try {
     const response = await fetch('/', {
@@ -47,15 +47,15 @@ async function getVersionTag() {
 }
 ```
 
-## 替换为第三方库检查更新方式
+## Replace with Third-Party Library Update Checking
 
-如果需要通过其他方式检查更新，例如使用其他版本控制方式（chunkHash、version.json）、使用`Web Worker`在后台轮询更新、自定义检查更新时机（不使用轮询），你可以通过JS库`version-polling`来实现。
+If you need to check for updates in other ways, such as using other version control methods (chunkHash, version.json), using a `Web Worker` to poll for updates in the background, or custom update checking timing (without polling), you can use the JS library `version-polling`.
 
 ```bash
 pnpm add version-polling
 ```
 
-以`apps/web-antd`项目为例，在项目入口文件`main.ts`或者`app.vue`添加以下代码
+Taking the `apps/web-antd` project as an example, add the following code to the project entry file `main.ts` or `app.vue`:
 
 ```ts
 import { h } from 'vue';
@@ -64,12 +64,12 @@ import { Button, notification } from 'ant-design-vue';
 import { createVersionPolling } from 'version-polling';
 
 createVersionPolling({
-  silent: import.meta.env.MODE === 'development', // 开发环境下不检测
+  silent: import.meta.env.MODE === 'development', // Do not check in development environment
   onUpdate: (self) => {
     const key = `open${Date.now()}`;
     notification.info({
-      message: '提示',
-      description: '检测到网页有更新, 是否刷新页面加载最新版本？',
+      message: 'Notification',
+      description: 'An update has been detected for this webpage. Refresh to load the latest version?',
       btn: () =>
         h(
           Button,
@@ -81,7 +81,7 @@ createVersionPolling({
               self.onRefresh();
             },
           },
-          { default: () => '刷新' },
+          { default: () => 'Refresh' },
         ),
       key,
       duration: null,

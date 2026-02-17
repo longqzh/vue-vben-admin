@@ -2,25 +2,25 @@
 outline: deep
 ---
 
-# 权限
+# Access Control
 
-框架内置了三种权限控制方式：
+The framework has three built-in access control methods:
 
-- 通过用户角色来判断菜单或者按钮是否可以访问
-- 通过接口来判断菜单或者按钮是否可以访问
-- 混合模式：同时使用前端和后端权限控制
+- Determining whether menus or buttons are accessible based on user roles.
+- Determining whether menus or buttons are accessible through interfaces.
+- Hybrid mode: Using both frontend and backend access control simultaneously.
 
-## 前端访问控制
+## Frontend Access Control
 
-**实现原理**: 在前端固定写死路由的权限，指定路由有哪些权限可以查看。只初始化通用的路由，需要权限才能访问的路由没有被加入路由表内。在登录后或者其他方式获取用户角色后，通过角色去遍历路由表，获取该角色可以访问的路由表，生成路由表，再通过 `router.addRoute` 添加到路由实例，实现权限的过滤。
+**Implementation Principle**: The permissions for routes are hardcoded on the frontend, specifying which roles can view which routes. Only common routes are initialized initially; routes requiring permissions are not added to the route table. After login or obtaining user roles through other means, the role is used to traverse the route table, obtain the routes that the role can access, generate the route table, and then add it to the route instance via `router.addRoute` to achieve permission filtering.
 
-**缺点**: 权限相对不自由，如果后台改动角色，前台也需要跟着改动。适合角色较固定的系统
+**Disadvantages**: Permissions are relatively inflexible. If the backend changes roles, the frontend also needs to be modified. Suitable for systems with relatively fixed roles.
 
-### 步骤
+### Steps
 
-- 确保当前模式为前端访问控制模式
+- Ensure the current mode is frontend access control mode.
 
-调整对应应用目录下的`preferences.ts`，确保`accessMode='frontend'`。
+Adjust the `preferences.ts` file in the corresponding application directory to ensure `accessMode='frontend'`.
 
 ```ts
 import { defineOverridesPreferences } from '@vben/preferences';
@@ -28,15 +28,15 @@ import { defineOverridesPreferences } from '@vben/preferences';
 export const overridesPreferences = defineOverridesPreferences({
   // overrides
   app: {
-    // 默认值，可不填
+    // Default value, can be omitted
     accessMode: 'frontend',
   },
 });
 ```
 
-- 配置路由权限
+- Configure route permissions.
 
-**如果不配置，默认可见**
+**If not configured, default is visible.**
 
 ```ts {3}
  {
@@ -46,21 +46,21 @@ export const overridesPreferences = defineOverridesPreferences({
 },
 ```
 
-- 确保接口返回的角色和路由表的权限匹配
+- Ensure the roles returned by the interface match the permissions in the route table.
 
-可查看应用下的 `src/store/auth`,找到下面代码，
+Check `src/store/auth` in the application, find the following code:
 
 ```ts
-// 设置登录用户信息，需要确保 userInfo.roles 是一个数组，且包含路由表中的权限
-// 例如：userInfo.roles=['super', 'admin']
+// Set login user info, ensure userInfo.roles is an array and contains permissions from the route table
+// Example: userInfo.roles=['super', 'admin']
 authStore.setUserInfo(userInfo);
 ```
 
-到这里，就已经配置完成，你需要确保登录后，接口返回的角色和路由表的权限匹配，否则无法访问。
+At this point, configuration is complete. You need to ensure that after login, the roles returned by the interface match the permissions in the route table; otherwise, access will be denied.
 
-### 菜单可见，但禁止访问
+### Menu Visible but Access Forbidden
 
-有时候，我们需要菜单可见，但是禁止访问，可以通过下面的方式实现，设置 `menuVisibleWithForbidden` 为 `true`，此时菜单可见，但是禁止访问，会跳转403页面。
+Sometimes, we need the menu to be visible but access to be forbidden. This can be achieved by setting `menuVisibleWithForbidden` to `true`. In this case, the menu is visible, but access is forbidden, and it will redirect to a 403 page.
 
 ```ts
 {
@@ -70,17 +70,17 @@ authStore.setUserInfo(userInfo);
 },
 ```
 
-## 后端访问控制
+## Backend Access Control
 
-**实现原理**: 是通过接口动态生成路由表，且遵循一定的数据结构返回。前端根据需要处理该数据为可识别的结构，再通过 `router.addRoute` 添加到路由实例，实现权限的动态生成。
+**Implementation Principle**: This is achieved by dynamically generating the route table through an interface, following a certain data structure for the return. The frontend processes this data into a recognizable structure as needed and then adds it to the route instance via `router.addRoute` to achieve dynamic permission generation.
 
-**缺点**: 后端需要提供符合规范的数据结构，前端需要处理数据结构，适合权限较为复杂的系统。
+**Disadvantages**: The backend needs to provide a data structure that conforms to the specification, and the frontend needs to process the data structure. Suitable for systems with relatively complex permissions.
 
-### 步骤
+### Steps
 
-- 确保当前模式为后端访问控制模式
+- Ensure the current mode is backend access control mode.
 
-调整对应应用目录下的`preferences.ts`，确保`accessMode='backend'`。
+Adjust the `preferences.ts` file in the corresponding application directory to ensure `accessMode='backend'`.
 
 ```ts
 import { defineOverridesPreferences } from '@vben/preferences';
@@ -93,24 +93,24 @@ export const overridesPreferences = defineOverridesPreferences({
 });
 ```
 
-- 确保接口返回的菜单数据结构正确
+- Ensure the menu data structure returned by the interface is correct.
 
-可查看应用下的 `src/router/access.ts`,找到下面代码，
+Check `src/router/access.ts` in the application, find the following code:
 
 ```ts {5}
 async function generateAccess(options: GenerateMenuAndRoutesOptions) {
   return await generateAccessible(preferences.app.accessMode, {
     fetchMenuListAsync: async () => {
-      // 这个接口为后端返回的菜单数据
+      // This interface returns menu data from the backend
       return await getAllMenus();
     },
   });
 }
 ```
 
-- 接口返回菜单数据，可看注释说明
+- Interface returns menu data; see comments for explanation.
 
-::: details 接口返回菜单数据示例
+::: details Example of interface returned menu data
 
 ```ts
 const dashboardMenus = [
@@ -126,7 +126,7 @@ const dashboardMenus = [
       {
         name: 'Analytics',
         path: '/analytics',
-        // 这里为页面的路径，需要去掉 views/ 和 .vue
+        // This is the page path, remove views/ and .vue
         component: '/dashboard/analytics/index',
         meta: {
           affixTab: true,
@@ -149,7 +149,7 @@ const dashboardMenus = [
     component: '/test/index',
     meta: {
       title: 'page.test',
-      // 部分特殊页面如果不需要基础布局（页面顶部和侧边栏），可将noBasicLayout设置为true
+      // For special pages that don't need the basic layout (page header and sidebar), set noBasicLayout to true
       noBasicLayout: true,
     },
   },
@@ -158,19 +158,19 @@ const dashboardMenus = [
 
 :::
 
-到这里，就已经配置完成，你需要确保登录后，接口返回的菜单格式正确，否则无法访问。
+At this point, configuration is complete. You need to ensure that after login, the menu format returned by the interface is correct; otherwise, access will be denied.
 
-## 混合访问控制
+## Hybrid Access Control
 
-**实现原理**: 混合模式同时结合了前端访问控制和后端访问控制两种方式。系统会并行处理前端固定路由权限和后端动态菜单数据，最终将两部分路由合并，提供更灵活的权限控制方案。
+**Implementation Principle**: Hybrid mode combines both frontend access control and backend access control. The system processes frontend fixed route permissions and backend dynamic menu data in parallel, eventually merging the two parts of the routes to provide a more flexible access control solution.
 
-**优点**: 兼具前端控制的性能优势和后端控制的灵活性，适合复杂业务场景下的权限管理。
+**Advantages**: Combines the performance advantages of frontend control with the flexibility of backend control, suitable for permission management in complex business scenarios.
 
-### 步骤
+### Steps
 
-- 确保当前模式为混合访问控制模式
+- Ensure the current mode is hybrid access control mode.
 
-调整对应应用目录下的`preferences.ts`，确保`accessMode='mixed'`。
+Adjust the `preferences.ts` file in the corresponding application directory to ensure `accessMode='mixed'`.
 
 ```ts
 import { defineOverridesPreferences } from '@vben/preferences';
@@ -183,27 +183,27 @@ export const overridesPreferences = defineOverridesPreferences({
 });
 ```
 
-- 配置前端路由权限
+- Configure frontend route permissions.
 
-同[前端访问控制](#前端访问控制)模式的路由权限配置方式。
+Same as the route permission configuration method in [Frontend Access Control](#frontend-access-control) mode.
 
-- 配置后端菜单接口
+- Configure backend menu interface.
 
-同[后端访问控制](#后端访问控制)模式的接口配置方式。
+Same as the interface configuration method in [Backend Access Control](#backend-access-control) mode.
 
-- 确保角色和权限匹配
+- Ensure roles and permissions match.
 
-需要同时满足前端路由权限配置和后端菜单数据返回的要求，确保用户角色与两种模式的权限配置都匹配。
+Need to satisfy both frontend route permission configuration and backend menu data return requirements, ensuring that user roles match the permission configurations of both modes.
 
-到这里，就已经配置完成，混合模式会自动合并前端和后端的路由，提供完整的权限控制功能。
+At this point, configuration is complete. Hybrid mode will automatically merge frontend and backend routes, providing complete access control functionality.
 
-## 按钮细粒度控制
+## Button-Level Fine-Grained Control
 
-在某些情况下，我们需要对按钮进行细粒度的控制，我们可以借助接口或者角色来控制按钮的显示。
+In some cases, we need fine-grained control over buttons. We can use interfaces or roles to control the display of buttons.
 
-### 权限码
+### Permission Codes
 
-权限码为接口返回的权限码，通过权限码来判断按钮是否显示，逻辑在`src/store/auth`下：
+Permission codes are returned by the interface. The logic for determining whether a button is displayed based on permission codes is in `src/store/auth`:
 
 ```ts
 const [fetchUserInfoResult, accessCodes] = await Promise.all([
@@ -216,13 +216,13 @@ authStore.setUserInfo(userInfo);
 accessStore.setAccessCodes(accessCodes);
 ```
 
-找到 `getAccessCodes` 对应的接口，可根据业务逻辑进行调整。
+Find the interface corresponding to `getAccessCodes`, which can be adjusted according to business logic.
 
-权限码返回的数据结构为字符串数组，例如：`['AC_100100', 'AC_100110', 'AC_100120', 'AC_100010']`
+The data structure returned by permission codes is a string array, e.g., `['AC_100100', 'AC_100110', 'AC_100120', 'AC_100010']`.
 
-有了权限码，就可以使用 `@vben/access` 提供的`AccessControl`组件及API来进行按钮的显示与隐藏。
+With permission codes, you can use the `AccessControl` component and API provided by `@vben/access` to control the display and hiding of buttons.
 
-#### 组件方式
+#### Component Method
 
 ```vue
 <script lang="ts" setup>
@@ -232,23 +232,23 @@ const { accessMode, hasAccessByCodes } = useAccess();
 </script>
 
 <template>
-  <!-- 需要指明 type="code" -->
+  <!-- Need to specify type="code" -->
   <AccessControl :codes="['AC_100100']" type="code">
-    <Button> Super 账号可见 ["AC_1000001"] </Button>
+    <Button> Visible to Super Account ["AC_1000001"] </Button>
   </AccessControl>
   <AccessControl :codes="['AC_100030']" type="code">
-    <Button> Admin 账号可见 ["AC_100010"] </Button>
+    <Button> Visible to Admin Account ["AC_100010"] </Button>
   </AccessControl>
   <AccessControl :codes="['AC_1000001']" type="code">
-    <Button> User 账号可见 ["AC_1000001"] </Button>
+    <Button> Visible to User Account ["AC_1000001"] </Button>
   </AccessControl>
   <AccessControl :codes="['AC_100100', 'AC_100010']" type="code">
-    <Button> Super & Admin 账号可见 ["AC_100100","AC_1000001"] </Button>
+    <Button> Visible to Super & Admin Accounts ["AC_100100","AC_1000001"] </Button>
   </AccessControl>
 </template>
 ```
 
-#### API方式
+#### API Method
 
 ```vue
 <script lang="ts" setup>
@@ -259,46 +259,46 @@ const { hasAccessByCodes } = useAccess();
 
 <template>
   <Button v-if="hasAccessByCodes(['AC_100100'])">
-    Super 账号可见 ["AC_1000001"]
+    Visible to Super Account ["AC_1000001"]
   </Button>
   <Button v-if="hasAccessByCodes(['AC_100030'])">
-    Admin 账号可见 ["AC_100010"]
+    Visible to Admin Account ["AC_100010"]
   </Button>
   <Button v-if="hasAccessByCodes(['AC_1000001'])">
-    User 账号可见 ["AC_1000001"]
+    Visible to User Account ["AC_1000001"]
   </Button>
   <Button v-if="hasAccessByCodes(['AC_100100', 'AC_1000001'])">
-    Super & Admin 账号可见 ["AC_100100","AC_1000001"]
+    Visible to Super & Admin Accounts ["AC_100100","AC_1000001"]
   </Button>
 </template>
 ```
 
-#### 指令方式
+#### Directive Method
 
-> 指令支持绑定单个或多个权限码。单个时可以直接传入字符串或数组中包含一个权限码，多个权限码则传入数组。
+> The directive supports binding single or multiple permission codes. For a single code, you can directly pass a string or an array containing one permission code. For multiple codes, pass an array.
 
 ```vue
 <template>
   <Button class="mr-4" v-access:code="'AC_100100'">
-    Super 账号可见 'AC_100100'
+    Visible to Super Account 'AC_100100'
   </Button>
   <Button class="mr-4" v-access:code="['AC_100030']">
-    Admin 账号可见 ["AC_100010"]
+    Visible to Admin Account ["AC_100010"]
   </Button>
   <Button class="mr-4" v-access:code="['AC_1000001']">
-    User 账号可见 ["AC_1000001"]
+    Visible to User Account ["AC_1000001"]
   </Button>
   <Button class="mr-4" v-access:code="['AC_100100', 'AC_1000001']">
-    Super & Admin 账号可见 ["AC_100100","AC_1000001"]
+    Visible to Super & Admin Accounts ["AC_100100","AC_1000001"]
   </Button>
 </template>
 ```
 
-### 角色
+### Roles
 
-角色判断方式不需要接口返回的权限码，直接通过角色来判断按钮是否显示。
+The role-based judgment method does not require permission codes returned by the interface; it directly determines whether a button is displayed based on the role.
 
-#### 组件方式
+#### Component Method
 
 ```vue
 <script lang="ts" setup>
@@ -307,21 +307,21 @@ import { AccessControl } from '@vben/access';
 
 <template>
   <AccessControl :codes="['super']">
-    <Button> Super 角色可见 </Button>
+    <Button> Visible to Super Role </Button>
   </AccessControl>
   <AccessControl :codes="['admin']">
-    <Button> Admin 角色可见 </Button>
+    <Button> Visible to Admin Role </Button>
   </AccessControl>
   <AccessControl :codes="['user']">
-    <Button> User 角色可见 </Button>
+    <Button> Visible to User Role </Button>
   </AccessControl>
   <AccessControl :codes="['super', 'admin']">
-    <Button> Super & Admin 角色可见 </Button>
+    <Button> Visible to Super & Admin Roles </Button>
   </AccessControl>
 </template>
 ```
 
-#### API方式
+#### API Method
 
 ```vue
 <script lang="ts" setup>
@@ -331,27 +331,27 @@ const { hasAccessByRoles } = useAccess();
 </script>
 
 <template>
-  <Button v-if="hasAccessByRoles(['super'])"> Super 账号可见 </Button>
-  <Button v-if="hasAccessByRoles(['admin'])"> Admin 账号可见 </Button>
-  <Button v-if="hasAccessByRoles(['user'])"> User 账号可见 </Button>
+  <Button v-if="hasAccessByRoles(['super'])"> Visible to Super Account </Button>
+  <Button v-if="hasAccessByRoles(['admin'])"> Visible to Admin Account </Button>
+  <Button v-if="hasAccessByRoles(['user'])"> Visible to User Account </Button>
   <Button v-if="hasAccessByRoles(['super', 'admin'])">
-    Super & Admin 账号可见
+    Visible to Super & Admin Accounts
   </Button>
 </template>
 ```
 
-#### 指令方式
+#### Directive Method
 
-> 指令支持绑定单个或多个角色。单个时可以直接传入字符串或数组中包含一个角色，多个角色均可访问则传入数组。
+> The directive supports binding single or multiple roles. For a single role, you can directly pass a string or an array containing one role. For multiple roles that all have access, pass an array.
 
 ```vue
 <template>
-  <Button class="mr-4" v-access:role="'super'"> Super 角色可见 </Button>
-  <Button class="mr-4" v-access:role="['super']"> Super 角色可见 </Button>
-  <Button class="mr-4" v-access:role="['admin']"> Admin 角色可见 </Button>
-  <Button class="mr-4" v-access:role="['user']"> User 角色可见 </Button>
+  <Button class="mr-4" v-access:role="'super'"> Visible to Super Role </Button>
+  <Button class="mr-4" v-access:role="['super']"> Visible to Super Role </Button>
+  <Button class="mr-4" v-access:role="['admin']"> Visible to Admin Role </Button>
+  <Button class="mr-4" v-access:role="['user']"> Visible to User Role </Button>
   <Button class="mr-4" v-access:role="['super', 'admin']">
-    Super & Admin 角色可见
+    Visible to Super & Admin Roles
   </Button>
 </template>
 ```

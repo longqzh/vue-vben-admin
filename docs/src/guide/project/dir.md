@@ -1,68 +1,68 @@
-# 目录说明
+# Directory Structure
 
-目录使用 Monorepo 管理，项目结构如下：
+The project is managed as a Monorepo. The structure is as follows:
 
 ```bash
 .
-├── Dockerfile # Docker 镜像构建文件
-├── README.md # 项目说明文档
-├── apps # 项目应用目录
-│   ├── backend-mock # 后端模拟服务应用
-│   ├── web-antd # 基于 Ant Design Vue 的前端应用
-│   ├── web-ele # 基于 Element Plus 的前端应用
-│   └── web-naive # 基于 Naive UI 的前端应用
-├── build-local-docker-image.sh # 本地构建 Docker 镜像脚本
-├── cspell.json # CSpell 配置文件
-├── docs # 项目文档目录
-├── eslint.config.mjs # ESLint 配置文件
-├── internal # 内部工具目录
-│   ├── lint-configs # 代码检查配置
-│   │   ├── commitlint-config # Commitlint 配置
-│   │   ├── eslint-config # ESLint 配置
-│   │   ├── prettier-config # Prettier 配置
-│   │   └── stylelint-config # Stylelint 配置
-│   ├── node-utils # Node.js 工具
-│   ├── tailwind-config # Tailwind 配置
-│   ├── tsconfig # 通用 tsconfig 配置
-│   └── vite-config # 通用Vite 配置
-├── package.json # 项目依赖配置
-├── packages # 项目包目录
-│   ├── @core # 核心包
-│   │   ├── base # 基础包
-│   │   │   ├── design # 设计相关
-│   │   │   ├── icons # 图标
-│   │   │   ├── shared # 共享
-│   │   │   └── typings # 类型定义
-│   │   ├── composables # 组合式 API
-│   │   ├── preferences # 偏好设置
-│   │   └── ui-kit # UI 组件集合
-│   │       ├── layout-ui # 布局 UI
-│   │       ├── menu-ui  # 菜单 UI
-│   │       ├── shadcn-ui # shadcn UI
-│   │       └── tabs-ui # 标签页 UI
-│   ├── constants # 常量
-│   ├── effects # 副作用相关包
-│   │   ├── access # 访问控制
-│   │   ├── plugins # 第三方大型依赖插件
-│   │   ├── common-ui # 通用 UI
-│   │   ├── hooks # 组合式 API
-│   │   ├── layouts # 布局
-│   │   └── request # 请求
-│   ├── icons # 图标
-│   ├── locales # 国际化
-│   ├── preferences  # 偏好设置
-│   ├── stores # 状态管理
-│   ├── styles # 样式
-│   ├── types # 类型定义
-│   └── utils # 工具
-├── playground # 演示目录
-├── pnpm-lock.yaml # pnpm 锁定文件
-├── pnpm-workspace.yaml # pnpm 工作区配置文件
-├── scripts # 脚本目录
-│   ├── turbo-run # Turbo 运行脚本
-│   └── vsh # VSH 脚本
-├── stylelint.config.mjs # Stylelint 配置文件
-├── turbo.json # Turbo 配置文件
-├── vben-admin.code-workspace # VS Code 工作区配置文件
-└── vitest.config.ts # Vite 配置文件
+├── Dockerfile # Docker image build file
+├── README.md # Project documentation
+├── apps # Project applications
+│   ├── backend-mock # Backend mock service
+│   ├── web-antd # Frontend application based on Ant Design Vue
+│   ├── web-ele # Frontend application based on Element Plus
+│   └── web-naive # Frontend application based on Naive UI
+├── build-local-docker-image.sh # Local Docker build script
+├── cspell.json # CSpell configuration
+├── docs # Project documentation
+├── eslint.config.mjs # ESLint configuration
+├── internal # Internal utilities and shared configurations
+│   ├── lint-configs # Linting configurations
+│   │   ├── commitlint-config # Commitlint config
+│   │   ├── eslint-config # ESLint config
+│   │   ├── prettier-config # Prettier config
+│   │   └── stylelint-config # Stylelint config
+│   ├── node-utils # Node.js utilities
+│   ├── tailwind-config # Tailwind CSS config
+│   ├── tsconfig # Shared TypeScript configurations
+│   └── vite-config # Shared Vite configurations
+├── package.json # Root dependencies and scripts
+├── packages # Shared packages
+│   ├── @core # Core packages
+│   │   ├── base # Fundamental shared utilities
+│   │   │   ├── design # Design tokens and themes
+│   │   │   ├── icons # Shared icons
+│   │   │   ├── shared # Shared logic
+│   │   │   └── typings # Global type definitions
+│   │   ├── composables # Shared Vue composables
+│   │   ├── preferences # Preference management
+│   │   └── ui-kit # Shared UI components
+│   │       ├── layout-ui # Layout-related UI
+│   │       ├── menu-ui # Menu-related UI
+│   │       ├── shadcn-ui # Shadcn UI components
+│   │       └── tabs-ui # Tab-related UI
+│   ├── constants # Shared constants
+│   ├── effects # Side-effect related packages
+│   │   ├── access # Access control logic
+│   │   ├── plugins # Large third-party dependency plugins
+│   │   ├── common-ui # Common UI logic
+│   │   ├── hooks # Application-level composables
+│   │   ├── layouts # Shared layout logic
+│   │   └── request # Request utility wrapper
+│   ├── icons # Shared icons
+│   ├── locales # Internationalization resources
+│   ├── preferences # Shared preferences
+│   ├── stores # Shared state management (Pinia)
+│   ├── styles # Shared global styles
+│   ├── types # Shared type definitions
+│   └── utils # Shared utility functions
+├── playground # Playground/demo application
+├── pnpm-lock.yaml # pnpm lock file
+├── pnpm-workspace.yaml # pnpm workspace configuration
+├── scripts # Project-wide scripts
+│   ├── turbo-run # Turbo execution scripts
+│   └── vsh # Custom shell utilities
+├── stylelint.config.mjs # Stylelint configuration
+├── turbo.json # Turborepo configuration
+├── vben-admin.code-workspace # VS Code workspace configuration
+└── vitest.config.ts # Vitest configuration
 ```

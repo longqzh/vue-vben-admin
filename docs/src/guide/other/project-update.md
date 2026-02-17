@@ -1,55 +1,54 @@
-# 项目更新
+# Project Updates
 
-## 为什么无法像 npm 插件一样更新
+## Why Can't I Update Like an NPM Package?
 
-因为项目是一个完整的项目模版，不是一个插件或者安装包，无法像插件一样更新，你使用代码后，会根据业务需求，进行二次开发，需要自行手动合并升级。
+This project is a complete template, not a plugin or installable package. Unlike plugins, it cannot be updated via npm. After you start using the code, you will customize it based on business requirements, and updates will require manual merging.
 
-## 我需要怎么做
+## What Should I Do?
 
-项目采用了 `Monorepo` 的方式进行管理，并将一些比较核心的代码进行了抽离，比如 `packages/@core`、`packages/effects`，只要业务代码没有修改这部分代码，那么你可以直接拉取最新代码，然后合并到你的分支上，只需要简单的处理部分冲突即可。其余文件夹只会进行一些小的调整，不会对业务代码产生影响。
+The project uses a `Monorepo` structure and has separated core code into specific directories such as `packages/@core` and `packages/effects`. As long as your business code doesn't modify these parts, you can pull the latest code and merge it into your branch, typically resolving only a few conflicts. Other folders undergo only minor adjustments and will not impact your business code.
 
-::: tip 推荐
+::: tip Recommendation
 
-建议关注仓库动态，积极去合并，不要长时间积累，否则将会导致合并冲突过多，增加合并难度。
+It is advisable to stay updated with the repository and merge changes frequently. Avoid long intervals between updates, as this can lead to too many merge conflicts and increase the difficulty of integration.
 
 :::
 
-## 使用 Git 更新代码
+## Updating Code with Git
 
-1. 克隆代码
+1. **Clone the repository**
 
 ```bash
 git clone https://github.com/vbenjs/vue-vben-admin.git
 ```
 
-2. 添加自己的公司 git 源地址
+2. **Add your company's Git remote**
 
 ```bash
-# up 为源名称,可以随意设置
-# gitUrl为开源最新代码
+# 'up' is the remote name; you can change it as needed
+# gitUrl is the URL for the latest open-source code
 git remote add up gitUrl;
 ```
 
-3. 提交代码到自己公司 git
+3. **Push code to your company Git**
 
 ```bash
-# 提交代码到自己公司
-# main为分支名 需要自行根据情况修改
+# Push code to your company remote
+# 'main' is the branch name; modify as needed
 git push up main
 
-# 同步公司的代码
-# main为分支名 需要自行根据情况修改
+# Pull updates from your company remote
 git pull up main
 ```
 
-4. 如何同步开源最新代码
+4. **Sync with the latest open-source code**
 
 ```bash
 git pull origin main
 ```
 
-::: tip 提示
+::: tip Note
 
-同步代码的时候会出现冲突。只需要把冲突解决即可
+Conflicts may occur during synchronization. Simply resolve them to complete the merge.
 
 :::

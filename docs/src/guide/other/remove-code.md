@@ -1,8 +1,8 @@
-# 移除代码
+# Removing Code
 
-## 移除百度统计代码
+## Remove Baidu Analytics Code
 
-在对应应用的 `index.html` 文件中，找到如下代码，删除即可：
+Locate and remove the following code from the `index.html` file of the corresponding application:
 
 ```html
 <!-- apps/web-antd -->

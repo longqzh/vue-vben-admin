@@ -1,14 +1,14 @@
-# 常用功能
+# Common Features
 
-一些常用的功能合集。
+A collection of commonly used features.
 
-## 登录认证过期
+## Login Authentication Expiration
 
-当接口返回`401`状态码时，框架会认为登录认证过期，登录超时会跳转到登录页或者打开登录弹窗。在应用目录下的`preferences.ts`可以配置：
+When an interface returns a `401` status code, the framework considers the login authentication to have expired. Login timeout will redirect to the login page or open a login modal. You can configure this in the `preferences.ts` file under the application directory:
 
-### 跳转登录页面
+### Redirect to Login Page
 
-登录超时会跳转到登录页
+Login timeout will redirect to the login page.
 
 ```ts
 import { defineOverridesPreferences } from '@vben/preferences';
@@ -21,13 +21,13 @@ export const overridesPreferences = defineOverridesPreferences({
 });
 ```
 
-### 打开登录弹窗
+### Open Login Modal
 
-登录超时会打开登录弹窗
+Login timeout will open a login modal.
 
 ![](/guide/login-expired.png)
 
-配置：
+Configuration:
 
 ```ts
 import { defineOverridesPreferences } from '@vben/preferences';
@@ -40,11 +40,11 @@ export const overridesPreferences = defineOverridesPreferences({
 });
 ```
 
-## 动态标题
+## Dynamic Title
 
-- 默认值：`true`
+- Default value: `true`
 
-开启后网页标题随着路由的`title`而变化。在应用目录下的`preferences.ts`，开启或者关闭即可。
+After enabling, the page title will change with the route's `title`. You can enable or disable this in the `preferences.ts` file under the application directory.
 
 ```ts
 export const overridesPreferences = defineOverridesPreferences({
@@ -55,11 +55,11 @@ export const overridesPreferences = defineOverridesPreferences({
 });
 ```
 
-## 页面水印
+## Page Watermark
 
-- 默认值：`false`
+- Default value: `false`
 
-开启后网页会显示水印，在应用目录下的`preferences.ts`，开启或者关闭即可。
+After enabling, a watermark will be displayed on the webpage. You can enable or disable this in the `preferences.ts` file under the application directory.
 
 ```ts
 export const overridesPreferences = defineOverridesPreferences({
@@ -70,7 +70,7 @@ export const overridesPreferences = defineOverridesPreferences({
 });
 ```
 
-如果你想更新水印的内容，可以这么做，参数可以参考 [watermark-js-plus](https://zhensherlock.github.io/watermark-js-plus/)：
+If you want to update the watermark content, you can do so as follows. For parameters, refer to [watermark-js-plus](https://zhensherlock.github.io/watermark-js-plus/):
 
 ```ts
 import { useWatermark } from '@vben/hooks';
@@ -78,7 +78,7 @@ import { useWatermark } from '@vben/hooks';
 const { destroyWatermark, updateWatermark } = useWatermark();
 
 await updateWatermark({
-  // 水印内容
+  // Watermark content
   content: 'hello my watermark',
 });
 ```

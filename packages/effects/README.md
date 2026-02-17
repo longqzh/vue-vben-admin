@@ -1,10 +1,10 @@
-## Effects 目录
+## Effects Directory
 
-`effects` 目录专门用于存放与轻微耦合相关的代码和逻辑。如果你的包具有以下特点，建议将其放置在 `effects` 目录下：
+The `effects` directory is specifically designed for code and logic that involve side effects or moderate coupling. If your package has the following characteristics, it is recommended to place it in the `effects` directory:
 
-- **状态管理**：使用状态管理框架 `pinia`，并包含处理副作用（如异步操作、API 调用）的部分。
-- **用户偏好设置**：使用 `@vben-core/preferences` 处理用户偏好设置，涉及本地存储或浏览器缓存逻辑（如使用 `localStorage`）。
-- **导航和路由**：处理导航、页面跳转等场景，需要管理路由变化的逻辑。
-- **组件库依赖**：包含与特定组件库紧密耦合或依赖大型仓库的部分。
+- **State Management**: Uses the `pinia` framework and includes side-effect logic (e.g., asynchronous operations, API calls).
+- **User Preferences**: Uses `@vben-core/preferences` for user settings involving local storage or browser caching logic (e.g., `localStorage`).
+- **Navigation and Routing**: Handles navigation, page transitions, and route change logic.
+- **Component Library Dependencies**: Contains code tightly coupled with specific UI libraries or dependent on large-scale repositories.
 
-通过将相关代码归类到 `effects` 目录，可以使项目结构更加清晰，便于维护和扩展。
+Categorizing related code into the `effects` directory ensures a cleaner project structure, making it easier to maintain and scale.

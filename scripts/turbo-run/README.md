@@ -1,59 +1,59 @@
 # @vben/turbo-run
 
-`turbo-run` 是一个命令行工具，允许你在多个包中并行运行命令。它提供了一个交互式的界面，让你可以选择要运行命令的包。
+`turbo-run` is a command-line utility that enables parallel command execution across multiple packages. it provides an interactive interface to select the target packages for a given command.
 
-## 特性
+## Features
 
-- 🚀 交互式选择要运行的包
-- 📦 支持 monorepo 项目结构
-- 🔍 自动检测可用的命令
-- 🎯 精确过滤目标包
+- 🚀 Interactive package selection
+- 📦 Built-in support for monorepo structures
+- 🔍 Automatic detection of available scripts
+- 🎯 Precise package filtering
 
-## 安装
+## Installation
 
 ```bash
 pnpm add -D @vben/turbo-run
 ```
 
-## 使用方法
+## Usage
 
-基本语法：
+Basic syntax:
 
 ```bash
 turbo-run [script]
 ```
 
-例如，如果你想运行 `dev` 命令：
+Example: To run the `dev` command:
 
 ```bash
 turbo-run dev
 ```
 
-工具会自动检测哪些包有 `dev` 命令，并提供一个交互式界面让你选择要运行的包。
+The tool automatically identifies which packages contain the `dev` script and provides an interactive interface for selection.
 
-## 示例
+## Example
 
-假设你的项目中有以下包：
+Suppose your monorepo contains the following packages:
 
 - `@vben/app`
 - `@vben/admin`
 - `@vben/website`
 
-当你运行：
+When you execute:
 
 ```bash
 turbo-run dev
 ```
 
-工具会：
+The tool will:
 
-1. 检测哪些包有 `dev` 命令
-2. 显示一个交互式选择界面
-3. 让你选择要运行命令的包
-4. 使用 `pnpm --filter` 在选定的包中运行命令
+1. Identify packages containing the `dev` script.
+2. Display an interactive selection interface.
+3. Prompt you to select the packages to run.
+4. Execute the command using `pnpm --filter` on the selected packages.
 
-## 注意事项
+## Notes
 
-- 确保你的项目使用 pnpm 作为包管理器
-- 确保目标包在 `package.json` 中定义了相应的脚本命令
-- 该工具需要在 monorepo 项目的根目录下运行
+- Ensure the project uses `pnpm` as the package manager.
+- Target packages must have the corresponding script defined in their `package.json`.
+- This tool must be executed from the root of the monorepo.

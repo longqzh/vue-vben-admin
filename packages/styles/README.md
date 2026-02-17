@@ -1,18 +1,18 @@
 # @vben/styles
 
-用于多个 `app` 公用的样式文件，继承了 `@vben-core/design` 的所有能力。业务上有通用的样式文件可以放在这里。
+A shared stylesheet package for multiple applications, inheriting all capabilities from `@vben-core/design`. Common style files used across the project should be maintained here.
 
-## 用法
+## Usage
 
-### 添加依赖
+### Adding Dependency
 
 ```bash
-# 进入目标应用目录，例如 apps/xxxx-app
+# Enter the target application directory, e.g., apps/xxxx-app
 # cd apps/xxxx-app
 pnpm add @vben/styles
 ```
 
-### 使用
+### Usage Example
 
 ```ts
 import '@vben/styles';

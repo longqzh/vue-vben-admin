@@ -1,3 +1,3 @@
 # inject-app-loading
 
-用于在应用加载时显示加载动画的插件，可自行选择加载动画的样式。
+A plugin used to display a loading animation while the application is starting. You can choose from various loading animation styles.

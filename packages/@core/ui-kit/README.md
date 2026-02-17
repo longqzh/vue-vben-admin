@@ -1,3 +1,3 @@
 # ui-kit
 
-用于管理公共组件、不同UI组件库封装的组件
+Used for managing common components and components encapsulated from various UI libraries.

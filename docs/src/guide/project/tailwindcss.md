@@ -1,17 +1,17 @@
 # Tailwind CSS
 
-[Tailwind CSS](https://tailwindcss.com/) 是一个实用性优先的CSS框架，用于快速构建自定义设计。
+[Tailwind CSS](https://tailwindcss.com/) is a utility-first CSS framework for rapidly building custom designs.
 
-## 配置
+## Configuration
 
-项目的配置文件位于 `internal/tailwind-config` 下，你可以在这里修改 Tailwind CSS 的配置。
+The project's configuration files are located under `internal/tailwind-config`. You can modify the Tailwind CSS configuration there.
 
-::: tip 包使用 tailwindcss 的限制
+::: tip Restrictions on using Tailwind CSS in packages
 
-当前只有对应的包下面存在 `tailwind.config.mjs` 文件才会启用 tailwindcss 的编译，否则不会启用 tailwindcss。如果你是纯粹的 SDK 包，不需要使用 tailwindcss，可以不用创建 `tailwind.config.mjs` 文件。
+Tailwind CSS compilation is only enabled for packages that contain a `tailwind.config.mjs` file. If your package is a pure SDK that does not require Tailwind CSS, you do not need to create this file.
 
 :::
 
-## 提示
+## Note
 
-现`tailwindcss`已至v4.x版本，使用方法与`tailwindcss: ^3.4.17`有差异，v4.0无法与v3.x版本兼容，在开发前请确认`package.json`中的`tailwindcss`版本。
+Tailwind CSS has reached version v4.x. Usage patterns differ from `tailwindcss: ^3.4.17`, and v4.0 is not backward compatible with v3.x. Please verify the `tailwindcss` version in your `package.json` before starting development.

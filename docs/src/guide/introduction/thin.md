@@ -2,13 +2,13 @@
 outline: deep
 ---
 
-# 精简版本
+# Lite Version
 
-从 `5.0` 版本开始，我们不再提供精简的仓库或者分支。我们的目标是提供一个更加一致的开发体验，同时减少维护成本。在这里，我们将如何介绍自己的项目，如何去精简以及移除不需要的功能。
+Starting from version `5.0`, we no longer provide a lite repository or branch. Our goal is to offer a more consistent development experience while reducing maintenance overhead. This guide will explain how to streamline your project by removing unnecessary features.
 
-## 应用精简
+## Streamlining Applications
 
-首先，确认你需要的 `UI` 组件库版本，然后删除对应的应用，比如你选择使用 `Ant Design Vue`，那么你可以删除其他应用， 只需要删除下面两个文件夹即可：
+First, confirm which `UI` component library you need, and then delete the corresponding applications. For example, if you choose `Ant Design Vue`, you can delete the other applications. Simply remove the following two folders:
 
 ```bash
 apps/web-ele
@@ -18,40 +18,40 @@ apps/web-naive
 
 ::: tip
 
-如果项目没有内置你需要的 `UI` 组件库应用，你可以直接全部删除其他应用。然后自行新建应用即可。
+If the project does not include a built-in `UI` component library that you need, you can directly delete all other applications and then create a new one from scratch.
 
 :::
 
-## 演示代码精简
+## Removing Demo Code
 
-如果你不需要演示代码，你可以直接删除 `playground` 文件夹。
+If you do not need the demo code, you can directly delete the `playground` folder.
 
-## 文档精简
+## Removing Documentation
 
-如果你不需要文档，你可以直接删除`docs`文件夹。
+If you do not need the documentation, you can directly delete the `docs` folder.
 
-## Mock 服务精简
+## Removing Mock Services
 
-如果你不需要`Mock`服务，你可以直接删除`apps/backend-mock`文件夹。同时在你的应用下`.env.development`文件中删除`VITE_NITRO_MOCK`变量。
+If you do not need the `Mock` service, you can directly delete the `apps/backend-mock` folder. Also, remove the `VITE_NITRO_MOCK` variable from the `.env.development` file in your application.
 
 ```bash
-# 是否开启 Nitro Mock服务，true 为开启，false 为关闭
+# Enable or disable the Nitro Mock service (true to enable, false to disable)
 VITE_NITRO_MOCK=false
 ```
 
-## 安装依赖
+## Installing Dependencies
 
-到这里，你已经完成了精简操作，接下来你可以安装依赖，并启动你的项目：
+At this point, you have completed the streamlining process. Next, you can install dependencies and start your project:
 
 ```bash
-# 根目录下执行
+# Execute in the root directory
 pnpm install
 
 ```
 
-## 命令调整
+## Adjusting Scripts
 
-在精简后，你可能需要根据你的项目调整命令，在根目录下的`package.json`文件中，你可以调整`scripts`字段，移除你不需要的命令。
+After streamlining, you may need to adjust the scripts in the root `package.json` file to remove commands you no longer need.
 
 ```json
 {
@@ -71,25 +71,25 @@ pnpm install
 }
 ```
 
-## 其他
+## Other
 
-如果你想更进一步精简，你可以删除参考以下文件或者文件夹的作用，判断自己是否需要，不需要删除即可：
+If you want to streamline further, you can refer to the following files or folders to determine if you need them. If not, simply delete them:
 
-- `.changeset` 文件夹用于管理版本变更
-- `.github` 文件夹用于存放 GitHub 的配置文件
-- `.vscode` 文件夹用于存放 VSCode 的配置文件，如果你使用其他编辑器，可以删除
-- `./scripts/deploy` 文件夹用于存放部署脚本，如果你不需要docker部署，可以删除
+- The `.changeset` folder is used for managing version changes.
+- The `.github` folder is used for GitHub configuration files.
+- The `.vscode` folder is used for VS Code configuration files; if you use another editor, you can delete it.
+- The `./scripts/deploy` folder is used for deployment scripts; if you don't need Docker deployment, you can delete it.
 
-## 应用精简
+## Application-Specific Streamlining
 
-当你确定了某个应用，你还可以进一步精简：
+Once you have selected a specific application, you can further streamline it:
 
-### 删除不需要的路由及页面
+### Removing Unnecessary Routes and Pages
 
-- 在应用的 `src/router/routes` 文件中，你可以删除不需要的路由。其中 `core` 文件夹内，如果只需要登录和忘记密码，你可以删除其他路由，如忘记密码、注册等。路由删除后，你可以删除对应的页面文件，在 `src/views/_core` 文件夹中。
+- In the application's `src/router/routes` file, you can delete unnecessary routes. In the `core` folder, if you only need login and forgot password functionality, you can delete other routes such as registration. After deleting the routes, you can delete the corresponding page files in the `src/views/_core` folder.
 
-- 在应用的 `src/router/routes` 文件中，你可以按需求删除不需要的路由，如`demos`、`vben` 目录等。路由删除后，你可以在 `src/views` 文件夹中删除对应的页面文件。
+- In the application's `src/router/routes` file, you can delete unnecessary routes on demand, such as the `demos` and `vben` directories. After deleting the routes, you can delete the corresponding page files in the `src/views` folder.
 
-### 删除不需要的组件
+### Removing Unnecessary Components
 
-- 在应用的 `packages/effects/common-ui/src/ui` 文件夹中，你可以删除不需要的组件，如`about`、`dashboard` 目录等。删除之前请先确保你的路由中没有引用到这些组件。
+- In the application's `packages/effects/common-ui/src/ui` folder, you can delete unnecessary components, such as the `about` and `dashboard` directories. Before deleting, ensure that your routes do not reference these components.

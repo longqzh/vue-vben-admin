@@ -1,3 +1,3 @@
 # locale
 
-每个app使用的国际化可能不同，这里用于扩展国际化的功能，例如扩展 dayjs、antd组件库的多语言切换，以及app本身的国际化文件。
+Internationalization (i18n) requirements may differ across applications. This directory is intended for extending i18n capabilities, such as adding language support for Day.js and UI component libraries (e.g., Ant Design), as well as managing application-specific translation assets.
